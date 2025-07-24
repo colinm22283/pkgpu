@@ -1,0 +1,57 @@
+{
+  "schema": "xilinx.com:schema:json_instance:1.0",
+  "ip_inst": {
+    "xci_name": "block_design_top_m_0_0",
+    "cell_name": "top_m_0",
+    "component_reference": "xilinx.com:module_ref:top_m:1.0",
+    "ip_revision": "1",
+    "gen_directory": "../../../../../../vivado_proj.gen/sources_1/bd/block_design/ip/block_design_top_m_0_0",
+    "parameters": {
+      "component_parameters": {
+        "Component_Name": [ { "value": "block_design_top_m_0_0", "resolve_type": "user", "usage": "all" } ]
+      },
+      "project_parameters": {
+        "ARCHITECTURE": [ { "value": "zynq" } ],
+        "BASE_BOARD_PART": [ { "value": "" } ],
+        "BOARD_CONNECTIONS": [ { "value": "" } ],
+        "DEVICE": [ { "value": "xc7z020" } ],
+        "PACKAGE": [ { "value": "clg400" } ],
+        "PREFHDL": [ { "value": "VERILOG" } ],
+        "SILICON_REVISION": [ { "value": "" } ],
+        "SIMULATOR_LANGUAGE": [ { "value": "MIXED" } ],
+        "SPEEDGRADE": [ { "value": "-3" } ],
+        "STATIC_POWER": [ { "value": "" } ],
+        "TEMPERATURE_GRADE": [ { "value": "" } ]
+      },
+      "runtime_parameters": {
+        "IPCONTEXT": [ { "value": "IP_Integrator" } ],
+        "IPREVISION": [ { "value": "1" } ],
+        "MANAGED": [ { "value": "TRUE" } ],
+        "OUTPUTDIR": [ { "value": "../../../../../../vivado_proj.gen/sources_1/bd/block_design/ip/block_design_top_m_0_0" } ],
+        "SELECTEDSIMMODEL": [ { "value": "" } ],
+        "SHAREDDIR": [ { "value": "../../ipshared" } ],
+        "SWVERSION": [ { "value": "2025.1" } ],
+        "SYNTHESISFLOW": [ { "value": "OOC_HIERARCHICAL" } ]
+      }
+    },
+    "boundary": {
+      "ports": {
+        "clk_i": [ { "direction": "in" } ],
+        "nrst_i": [ { "direction": "in" } ],
+        "led": [ { "direction": "out", "size_left": "3", "size_right": "0" } ],
+        "vga_hs_o": [ { "direction": "out" } ],
+        "vga_vs_o": [ { "direction": "out" } ],
+        "vga_red_o": [ { "direction": "out", "size_left": "3", "size_right": "0" } ],
+        "vga_green_o": [ { "direction": "out", "size_left": "3", "size_right": "0" } ],
+        "vga_blue_o": [ { "direction": "out", "size_left": "3", "size_right": "0" } ],
+        "bram_wr_clk_o": [ { "direction": "out" } ],
+        "bram_rd_clk_o": [ { "direction": "out" } ],
+        "bram_we_o": [ { "direction": "out" } ],
+        "bram_wr_addr_o": [ { "direction": "out", "size_left": "18", "size_right": "0" } ],
+        "bram_rd_addr_o": [ { "direction": "out", "size_left": "18", "size_right": "0" } ],
+        "bram_data_i": [ { "direction": "in", "size_left": "11", "size_right": "0" } ],
+        "bram_data_o": [ { "direction": "out", "size_left": "11", "size_right": "0" } ]
+      }
+    }
+  }
+}

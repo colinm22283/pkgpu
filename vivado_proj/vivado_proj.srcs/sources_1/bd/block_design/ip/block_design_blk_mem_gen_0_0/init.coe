@@ -1,0 +1,2 @@
+memory_initialization_radix=16;
+memory_initialization_vector=F0F 0F0 F00 00F 0F0 000 FFF;
