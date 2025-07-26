@@ -84,10 +84,10 @@ output wire [3 : 0] vga_blue_o;
 output wire bram_wr_clk_o;
 output wire bram_rd_clk_o;
 output wire bram_we_o;
-output wire [18 : 0] bram_wr_addr_o;
-output wire [18 : 0] bram_rd_addr_o;
-input wire [11 : 0] bram_data_i;
-output wire [11 : 0] bram_data_o;
+output wire [17 : 0] bram_wr_addr_o;
+output wire [17 : 0] bram_rd_addr_o;
+input wire [5 : 0] bram_data_i;
+output wire [5 : 0] bram_data_o;
 
   top_m inst (
     .clk_i(clk_i),

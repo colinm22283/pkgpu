@@ -2,7 +2,7 @@
 //Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-//Date        : Thu Jul 24 04:08:35 2025
+//Date        : Sat Jul 26 03:47:59 2025
 //Host        : colin-pc-gentoo running 64-bit Gentoo Linux
 //Command     : generate_target block_design.bd
 //Design      : block_design
@@ -88,7 +88,7 @@ module block_design
   wire FIXED_IO_ps_clk;
   wire FIXED_IO_ps_porb;
   wire FIXED_IO_ps_srstb;
-  wire [11:0]blk_mem_gen_0_doutb;
+  wire [5:0]blk_mem_gen_0_doutb;
   wire [3:0]blue;
   wire [3:0]green;
   wire hs;
@@ -96,11 +96,11 @@ module block_design
   wire processing_system7_0_FCLK_CLK0;
   wire processing_system7_0_FCLK_RESET0_N1;
   wire [3:0]red;
-  wire [11:0]top_m_0_bram_data_o;
-  wire [18:0]top_m_0_bram_rd_addr_o;
+  wire [5:0]top_m_0_bram_data_o;
+  wire [17:0]top_m_0_bram_rd_addr_o;
   wire top_m_0_bram_rd_clk_o;
   wire top_m_0_bram_we_o;
-  wire [18:0]top_m_0_bram_wr_addr_o;
+  wire [17:0]top_m_0_bram_wr_addr_o;
   wire top_m_0_bram_wr_clk_o;
   wire vs;
 

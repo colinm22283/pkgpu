@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xFAFE7D36BEE84394",
+      "boundary_crc": "0xFAFE7D360DB805A9",
       "device": "xc7z020clg400-3",
       "gen_directory": "../../../../vivado_proj.gen/sources_1/bd/block_design",
       "name": "block_design",
@@ -332,22 +332,22 @@
           },
           "bram_wr_addr_o": {
             "direction": "O",
-            "left": "18",
+            "left": "17",
             "right": "0"
           },
           "bram_rd_addr_o": {
             "direction": "O",
-            "left": "18",
+            "left": "17",
             "right": "0"
           },
           "bram_data_i": {
             "direction": "I",
-            "left": "11",
+            "left": "5",
             "right": "0"
           },
           "bram_data_o": {
             "direction": "O",
-            "left": "11",
+            "left": "5",
             "right": "0"
           }
         }
@@ -362,6 +362,12 @@
         "parameters": {
           "Coe_File": {
             "value": "init.coe"
+          },
+          "Disable_Collision_Warnings": {
+            "value": "false"
+          },
+          "Disable_Out_of_Range_Warnings": {
+            "value": "false"
           },
           "Enable_A": {
             "value": "Always_Enabled"
@@ -379,16 +385,16 @@
             "value": "Simple_Dual_Port_RAM"
           },
           "Operating_Mode_A": {
-            "value": "WRITE_FIRST"
+            "value": "NO_CHANGE"
           },
           "Remaining_Memory_Locations": {
-            "value": "F0F"
+            "value": "33"
           },
           "Write_Depth_A": {
-            "value": "307200"
+            "value": "153600"
           },
           "Write_Width_A": {
-            "value": "12"
+            "value": "6"
           },
           "use_bram_block": {
             "value": "Stand_Alone"

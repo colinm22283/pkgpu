@@ -59,7 +59,6 @@ OPTRACE "block_design_top_m_0_0_synth_1" START { ROLLUP_AUTO }
 set_param chipscope.maxJobs 4
 set_param general.usePosixSpawnForFork 1
 set_param xicom.use_bs_reader 1
-set_msg_config -id {Common 17-41} -limit 10000000
 set_msg_config -id {HDL-1065} -limit 10000
 set_param project.vivado.isBlockSynthRun true
 OPTRACE "Creating in-memory project" START { }
@@ -84,6 +83,8 @@ read_verilog -library xil_defaultlib {
   /home/colin/projects/pkgpu/hdl/dsn/bus/defs.v
   /home/colin/projects/pkgpu/hdl/dsn/bus/busint_multi.v
   /home/colin/projects/pkgpu/hdl/dsn/bus/busterm.v
+  /home/colin/projects/pkgpu/hdl/dsn/line_draw.v
+  /home/colin/projects/pkgpu/hdl/dsn/defs.v
   /home/colin/projects/pkgpu/hdl/dsn/vga_controller.v
   /home/colin/projects/pkgpu/hdl/dsn/top.v
 }

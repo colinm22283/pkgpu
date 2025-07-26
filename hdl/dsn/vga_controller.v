@@ -1,21 +1,24 @@
+`include "defs.v"
 `include "bus/defs.v"
 
 module vga_controller_m #(
     parameter ADDRESS = 0,
 
-    parameter WIDTH = 640,
-    parameter HEIGHT = 480,
+    parameter WIDTH = 320,
+    parameter HEIGHT = 240,
 
     parameter HFP = 8,
-    parameter HS  = 96,
+    parameter HS  = 32,
     parameter HBP = 40,
 
-    parameter VFP = 2,
-    parameter VS  = 2,
-    parameter VBP = 25
+    parameter VFP = 3,
+    parameter VS  = 4,
+    parameter VBP = 6
 ) (
     input  wire clk_i,
     input  wire nrst_i,
+
+    input  wire swap_i,
 
     input  wire [`BUS_PORT] port_i,
     output wire [`BUS_PORT] port_o,
@@ -31,12 +34,14 @@ module vga_controller_m #(
 
     output wire bram_we_o,
 
-    output wire [18:0] bram_wr_addr_o,
-    output wire [18:0] bram_rd_addr_o,
+    output wire [`BRAM_ADDR] bram_wr_addr_o,
+    output wire [`BRAM_ADDR] bram_rd_addr_o,
 
-    input  wire [11:0] bram_data_i,
-    output wire [11:0] bram_data_o
+    input  wire [`PIXEL] bram_data_i,
+    output wire [`PIXEL] bram_data_o
 );
+
+    localparam CLK_DIV = 17;
 
     wire reqi;
     reg  acko;
@@ -69,11 +74,11 @@ module vga_controller_m #(
     
     reg bram_we;
 
-    wire [11:0] bram_datao;
-    reg  [11:0] bram_datai;
+    wire [`PIXEL] bram_datao;
+    reg  [`PIXEL] bram_datai;
 
-    wire [$clog2(WIDTH * HEIGHT) - 1:0] bram_rd_addr;
-    wire [$clog2(WIDTH * HEIGHT) - 1:0] bram_wr_addr;
+    wire [`BRAM_ADDR] bram_rd_addr;
+    wire [`BRAM_ADDR] bram_wr_addr;
 
     assign bram_wr_clk_o = clk_i;
     assign bram_rd_clk_o = clk_i;
@@ -148,7 +153,10 @@ module vga_controller_m #(
     reg [$clog2(HTOT + 1) - 1:0] hpos;
     reg [$clog2(VTOT + 1) - 1:0] vpos;
 
-    reg [1:0] clk_div;
+    reg [$clog2(CLK_DIV) - 1:0] clk_div;
+
+    reg swap_queued;
+    reg swapped;
 
     always @(posedge clk_i, negedge nrst_i) begin
         if (!nrst_i) begin
@@ -160,9 +168,18 @@ module vga_controller_m #(
             vga_vs_o <= 0;
 
             clk_div <= 0;
+
+            swap_queued <= 0;
+            swapped     <= 0;
         end
         else if (clk_i) begin
-            if (clk_div == 0) begin
+            if (swap_i) begin
+                swap_queued <= 1;
+            end
+
+            if (clk_div == CLK_DIV - 1) begin
+                clk_div <= 0;
+
                 if (hpos == HTOT) begin
                     if (vpos == VTOT) begin
                         pos <= 0;
@@ -187,9 +204,14 @@ module vga_controller_m #(
                 if (hpos < WIDTH && vpos < HEIGHT) begin
                     pos <= pos + 1;
                 end
+                else begin
+                    if (!swap_i && swap_queued) begin
+                        swapped <= !swapped;
+                        swap_queued <= 0;
+                    end
+                end
             end
-            
-            clk_div <= clk_div + 1;
+            else clk_div <= clk_div + 1;
         end
     end
 
@@ -201,9 +223,9 @@ module vga_controller_m #(
         end
         else if (clk_i) begin
             if (hpos < WIDTH && vpos < HEIGHT) begin
-                vga_red_o   <= bram_datao[3:0];
-                vga_green_o <= bram_datao[7:4];
-                vga_blue_o  <= bram_datao[11:8];
+                vga_red_o  <= { bram_datao[`PIXEL_R], bram_datao[`PIXEL_R] };
+                vga_green_o  <= { bram_datao[`PIXEL_G], bram_datao[`PIXEL_G] };
+                vga_blue_o  <= { bram_datao[`PIXEL_B], bram_datao[`PIXEL_B] };
             end
             else begin
                 vga_red_o   <= 0;
@@ -213,7 +235,7 @@ module vga_controller_m #(
         end
     end
 
-    assign bram_rd_addr = pos;
-    assign bram_wr_addr = addri;
+    assign bram_rd_addr = swapped ? WIDTH * HEIGHT + pos : pos;
+    assign bram_wr_addr = swapped ? addri : WIDTH * HEIGHT + addri;
 
 endmodule

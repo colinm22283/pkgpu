@@ -2,7 +2,7 @@
 // Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-// Date        : Thu Jul 24 04:09:13 2025
+// Date        : Sat Jul 26 03:48:50 2025
 // Host        : colin-pc-gentoo running 64-bit Gentoo Linux
 // Command     : write_verilog -force -mode synth_stub
 //               /home/colin/projects/pkgpu/vivado_proj/vivado_proj.gen/sources_1/bd/block_design/ip/block_design_top_m_0_0/block_design_top_m_0_0_stub.v
@@ -19,7 +19,7 @@
 module block_design_top_m_0_0(clk_i, nrst_i, led, vga_hs_o, vga_vs_o, vga_red_o, 
   vga_green_o, vga_blue_o, bram_wr_clk_o, bram_rd_clk_o, bram_we_o, bram_wr_addr_o, 
   bram_rd_addr_o, bram_data_i, bram_data_o)
-/* synthesis syn_black_box black_box_pad_pin="nrst_i,led[3:0],vga_hs_o,vga_vs_o,vga_red_o[3:0],vga_green_o[3:0],vga_blue_o[3:0],bram_we_o,bram_wr_addr_o[18:0],bram_rd_addr_o[18:0],bram_data_i[11:0],bram_data_o[11:0]" */
+/* synthesis syn_black_box black_box_pad_pin="nrst_i,led[3:0],vga_hs_o,vga_vs_o,vga_red_o[3:0],vga_green_o[3:0],vga_blue_o[3:0],bram_we_o,bram_wr_addr_o[17:0],bram_rd_addr_o[17:0],bram_data_i[5:0],bram_data_o[5:0]" */
 /* synthesis syn_force_seq_prim="clk_i" */
 /* synthesis syn_force_seq_prim="bram_wr_clk_o" */
 /* synthesis syn_force_seq_prim="bram_rd_clk_o" */;
@@ -34,8 +34,8 @@ module block_design_top_m_0_0(clk_i, nrst_i, led, vga_hs_o, vga_vs_o, vga_red_o,
   output bram_wr_clk_o /* synthesis syn_isclock = 1 */;
   output bram_rd_clk_o /* synthesis syn_isclock = 1 */;
   output bram_we_o;
-  output [18:0]bram_wr_addr_o;
-  output [18:0]bram_rd_addr_o;
-  input [11:0]bram_data_i;
-  output [11:0]bram_data_o;
+  output [17:0]bram_wr_addr_o;
+  output [17:0]bram_rd_addr_o;
+  input [5:0]bram_data_i;
+  output [5:0]bram_data_o;
 endmodule

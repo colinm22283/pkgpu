@@ -28,10 +28,10 @@ module busint_multi_m #(
 	    integer i;
 
 	    for (i = 0; i < CHANNELS; i = i + 1) begin
-		state[i] <= STATE_READY;
+            state[i] <= STATE_READY;
 
-		req_sel[i] <= 0;
-		ack_sel[i] <= 0;
+            req_sel[i] <= 0;
+            ack_sel[i] <= 0;
 	    end
 
 	    channel <= 0;

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xc7z020clg400-3" LaunchTime="1753348193" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/block_design_wrapper.dcp">
+<GenRun Id="synth_1" LaunchPart="xc7z020clg400-3" LaunchTime="1753519792" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/block_design_wrapper.dcp">
   <File Type="VDS-TIMINGSUMMARY" Name="block_design_wrapper_timing_summary_synth.rpt"/>
   <File Type="RDS-DCP" Name="block_design_wrapper.dcp"/>
   <File Type="RDS-UTIL-PB" Name="block_design_wrapper_utilization_synth.pb"/>
@@ -32,6 +32,20 @@
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
+    <File Path="$PPRDIR/../hdl/dsn/line_draw.v">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/../hdl/dsn/defs.v">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
     <File Path="$PPRDIR/../hdl/dsn/vga_controller.v">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
@@ -55,14 +69,6 @@
     </File>
     <File Path="$PGENDIR/sources_1/bd/block_design/hdl/block_design_wrapper.v">
       <FileInfo>
-        <Attr Name="UsedIn" Val="synthesis"/>
-        <Attr Name="UsedIn" Val="implementation"/>
-        <Attr Name="UsedIn" Val="simulation"/>
-      </FileInfo>
-    </File>
-    <File Path="$PPRDIR/../hdl/dsn/bram_helper.v">
-      <FileInfo>
-        <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>

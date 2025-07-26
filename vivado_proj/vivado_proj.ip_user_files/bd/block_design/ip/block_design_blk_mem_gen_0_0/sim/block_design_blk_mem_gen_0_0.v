@@ -70,17 +70,17 @@ input wire clka;
 (* X_INTERFACE_INFO = "xilinx.com:interface:bram:1.0 BRAM_PORTA WE" *)
 input wire [0 : 0] wea;
 (* X_INTERFACE_INFO = "xilinx.com:interface:bram:1.0 BRAM_PORTA ADDR" *)
-input wire [18 : 0] addra;
+input wire [17 : 0] addra;
 (* X_INTERFACE_INFO = "xilinx.com:interface:bram:1.0 BRAM_PORTA DIN" *)
-input wire [11 : 0] dina;
+input wire [5 : 0] dina;
 (* X_INTERFACE_INFO = "xilinx.com:interface:bram:1.0 BRAM_PORTB CLK" *)
 (* X_INTERFACE_MODE = "slave" *)
 (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME BRAM_PORTB, MEM_ADDRESS_MODE BYTE_ADDRESS, MEM_SIZE 8192, MEM_WIDTH 32, MEM_ECC NONE, MASTER_TYPE OTHER, READ_WRITE_MODE READ_ONLY, READ_LATENCY 1" *)
 input wire clkb;
 (* X_INTERFACE_INFO = "xilinx.com:interface:bram:1.0 BRAM_PORTB ADDR" *)
-input wire [18 : 0] addrb;
+input wire [17 : 0] addrb;
 (* X_INTERFACE_INFO = "xilinx.com:interface:bram:1.0 BRAM_PORTB DOUT" *)
-output wire [11 : 0] doutb;
+output wire [5 : 0] doutb;
 
   blk_mem_gen_v8_4_11 #(
     .C_FAMILY("zynq"),
@@ -102,7 +102,7 @@ output wire [11 : 0] doutb;
     .C_INIT_FILE_NAME("block_design_blk_mem_gen_0_0.mif"),
     .C_INIT_FILE("NONE"),
     .C_USE_DEFAULT_DATA(1),
-    .C_DEFAULT_DATA("F0F"),
+    .C_DEFAULT_DATA("33"),
     .C_HAS_RSTA(0),
     .C_RST_PRIORITY_A("CE"),
     .C_RSTRAM_A(0),
@@ -111,12 +111,12 @@ output wire [11 : 0] doutb;
     .C_HAS_REGCEA(0),
     .C_USE_BYTE_WEA(0),
     .C_WEA_WIDTH(1),
-    .C_WRITE_MODE_A("WRITE_FIRST"),
-    .C_WRITE_WIDTH_A(12),
-    .C_READ_WIDTH_A(12),
-    .C_WRITE_DEPTH_A(307200),
-    .C_READ_DEPTH_A(307200),
-    .C_ADDRA_WIDTH(19),
+    .C_WRITE_MODE_A("NO_CHANGE"),
+    .C_WRITE_WIDTH_A(6),
+    .C_READ_WIDTH_A(6),
+    .C_WRITE_DEPTH_A(153600),
+    .C_READ_DEPTH_A(153600),
+    .C_ADDRA_WIDTH(18),
     .C_HAS_RSTB(0),
     .C_RST_PRIORITY_B("CE"),
     .C_RSTRAM_B(0),
@@ -126,11 +126,11 @@ output wire [11 : 0] doutb;
     .C_USE_BYTE_WEB(0),
     .C_WEB_WIDTH(1),
     .C_WRITE_MODE_B("WRITE_FIRST"),
-    .C_WRITE_WIDTH_B(12),
-    .C_READ_WIDTH_B(12),
-    .C_WRITE_DEPTH_B(307200),
-    .C_READ_DEPTH_B(307200),
-    .C_ADDRB_WIDTH(19),
+    .C_WRITE_WIDTH_B(6),
+    .C_READ_WIDTH_B(6),
+    .C_WRITE_DEPTH_B(153600),
+    .C_READ_DEPTH_B(153600),
+    .C_ADDRB_WIDTH(18),
     .C_HAS_MEM_OUTPUT_REGS_A(0),
     .C_HAS_MEM_OUTPUT_REGS_B(1),
     .C_HAS_MUX_OUTPUT_REGS_A(0),
@@ -155,9 +155,9 @@ output wire [11 : 0] doutb;
     .C_EN_SHUTDOWN_PIN(0),
     .C_EN_SAFETY_CKT(0),
     .C_DISABLE_WARN_BHV_RANGE(0),
-    .C_COUNT_36K_BRAM("103"),
-    .C_COUNT_18K_BRAM("1"),
-    .C_EST_POWER_SUMMARY("Estimated Power for IP     :     18.117092 mW")
+    .C_COUNT_36K_BRAM("27"),
+    .C_COUNT_18K_BRAM("3"),
+    .C_EST_POWER_SUMMARY("Estimated Power for IP     :     23.000274 mW")
   ) inst (
     .clka(clka),
     .rsta(1'D0),
@@ -173,7 +173,7 @@ output wire [11 : 0] doutb;
     .regceb(1'D1),
     .web(1'B0),
     .addrb(addrb),
-    .dinb(12'B0),
+    .dinb(6'B0),
     .doutb(doutb),
     .injectsbiterr(1'D0),
     .injectdbiterr(1'D0),
@@ -195,7 +195,7 @@ output wire [11 : 0] doutb;
     .s_axi_awburst(2'B0),
     .s_axi_awvalid(1'D0),
     .s_axi_awready(),
-    .s_axi_wdata(12'B0),
+    .s_axi_wdata(6'B0),
     .s_axi_wstrb(1'B0),
     .s_axi_wlast(1'D0),
     .s_axi_wvalid(1'D0),

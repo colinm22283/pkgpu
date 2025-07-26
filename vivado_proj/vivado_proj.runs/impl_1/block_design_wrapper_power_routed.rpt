@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-| Date             : Thu Jul 24 04:11:36 2025
+| Date             : Sat Jul 26 03:51:46 2025
 | Host             : colin-pc-gentoo running 64-bit Gentoo Linux
 | Command          : report_power -file block_design_wrapper_power_routed.rpt -pb block_design_wrapper_power_summary_routed.pb -rpx block_design_wrapper_power_routed.rpx
 | Design           : block_design_wrapper
@@ -30,14 +30,14 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 1.817        |
+| Total On-Chip Power (W)  | 1.805        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 1.668        |
-| Device Static (W)        | 0.149        |
+| Dynamic (W)              | 1.661        |
+| Device Static (W)        | 0.144        |
 | Effective TJA (C/W)      | 11.5         |
-| Max Ambient (C)          | 79.0         |
-| Junction Temperature (C) | 46.0         |
+| Max Ambient (C)          | 79.2         |
+| Junction Temperature (C) | 45.8         |
 | Confidence Level         | Medium       |
 | Setting File             | ---          |
 | Simulation Activity File | ---          |
@@ -52,19 +52,20 @@ Table of Contents
 +----------------+-----------+----------+-----------+-----------------+
 | On-Chip        | Power (W) | Used     | Available | Utilization (%) |
 +----------------+-----------+----------+-----------+-----------------+
-| Clocks         |     0.005 |        3 |       --- |             --- |
-| Slice Logic    |     0.001 |     1505 |       --- |             --- |
-|   LUT as Logic |     0.001 |      570 |     53200 |            1.07 |
-|   CARRY4       |    <0.001 |       24 |     13300 |            0.18 |
-|   Register     |    <0.001 |      206 |    106400 |            0.19 |
-|   F7/F8 Muxes  |    <0.001 |      129 |     53200 |            0.24 |
-|   Others       |     0.000 |      419 |       --- |             --- |
-| Signals        |     0.005 |     1472 |       --- |             --- |
-| Block RAM      |     0.015 |    103.5 |       140 |           73.93 |
-| I/O            |     0.016 |       18 |       125 |           14.40 |
+| Clocks         |     0.003 |        3 |       --- |             --- |
+| Slice Logic    |     0.003 |     1611 |       --- |             --- |
+|   LUT as Logic |     0.002 |      684 |     53200 |            1.29 |
+|   CARRY4       |    <0.001 |       93 |     13300 |            0.70 |
+|   Register     |    <0.001 |      402 |    106400 |            0.38 |
+|   F7/F8 Muxes  |    <0.001 |        6 |     53200 |            0.01 |
+|   Others       |     0.000 |      197 |       --- |             --- |
+| Signals        |     0.004 |     1062 |       --- |             --- |
+| Block RAM      |     0.010 |     28.5 |       140 |           20.36 |
+| DSPs           |    <0.001 |        1 |       220 |            0.45 |
+| I/O            |     0.015 |       18 |       125 |           14.40 |
 | PS7            |     1.626 |        1 |       --- |             --- |
-| Static Power   |     0.149 |          |           |                 |
-| Total          |     1.817 |          |           |                 |
+| Static Power   |     0.144 |          |           |                 |
+| Total          |     1.805 |          |           |                 |
 +----------------+-----------+----------+-----------+-----------------+
 
 
@@ -74,16 +75,16 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.043 |       0.025 |      0.018 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.035 |       0.019 |      0.016 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.016 |       0.001 |      0.016 |       NA    | Unspecified | NA         |
-| Vcco33    |       3.300 |     0.006 |       0.005 |      0.001 |       NA    | Unspecified | NA         |
+| Vcco33    |       3.300 |     0.005 |       0.004 |      0.001 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco18    |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco15    |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco135   |       1.350 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco12    |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vccaux_io |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
-| Vccbram   |       1.000 |     0.006 |       0.001 |      0.005 |       NA    | Unspecified | NA         |
+| Vccbram   |       1.000 |     0.003 |       0.001 |      0.002 |       NA    | Unspecified | NA         |
 | MGTAVcc   |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | MGTAVtt   |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | MGTVccaux |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -150,14 +151,14 @@ Table of Contents
 +--------------------------+-----------+
 | Name                     | Power (W) |
 +--------------------------+-----------+
-| block_design_wrapper     |     1.668 |
-|   block_design_i         |     1.652 |
-|     blk_mem_gen_0        |     0.018 |
-|       U0                 |     0.018 |
+| block_design_wrapper     |     1.661 |
+|   block_design_i         |     1.645 |
+|     blk_mem_gen_0        |     0.011 |
+|       U0                 |     0.011 |
 |     processing_system7_0 |     1.626 |
 |       inst               |     1.626 |
-|     top_m_0              |     0.008 |
-|       inst               |     0.008 |
+|     top_m_0              |     0.009 |
+|       inst               |     0.009 |
 +--------------------------+-----------+
 
 

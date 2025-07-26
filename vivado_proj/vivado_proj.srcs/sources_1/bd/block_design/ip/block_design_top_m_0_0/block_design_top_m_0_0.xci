@@ -47,10 +47,10 @@
         "bram_wr_clk_o": [ { "direction": "out" } ],
         "bram_rd_clk_o": [ { "direction": "out" } ],
         "bram_we_o": [ { "direction": "out" } ],
-        "bram_wr_addr_o": [ { "direction": "out", "size_left": "18", "size_right": "0" } ],
-        "bram_rd_addr_o": [ { "direction": "out", "size_left": "18", "size_right": "0" } ],
-        "bram_data_i": [ { "direction": "in", "size_left": "11", "size_right": "0" } ],
-        "bram_data_o": [ { "direction": "out", "size_left": "11", "size_right": "0" } ]
+        "bram_wr_addr_o": [ { "direction": "out", "size_left": "17", "size_right": "0" } ],
+        "bram_rd_addr_o": [ { "direction": "out", "size_left": "17", "size_right": "0" } ],
+        "bram_data_i": [ { "direction": "in", "size_left": "5", "size_right": "0" } ],
+        "bram_data_o": [ { "direction": "out", "size_left": "5", "size_right": "0" } ]
       }
     }
   }

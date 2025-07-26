@@ -1,40 +1,87 @@
 {
-   "ActiveEmotionalView":"Default View",
+   "ActiveEmotionalView":"No Loops",
    "Default View_ScaleFactor":"0.842735",
-   "Default View_TopLeft":"-310,4",
+   "Default View_TopLeft":"-318,4",
+   "Display-PortTypeClock":"true",
+   "Display-PortTypeOthers":"true",
+   "Display-PortTypeReset":"true",
    "ExpandedHierarchyInLayout":"",
+   "Grouping and No Loops_ScaleFactor":"0.957282",
+   "Grouping and No Loops_TopLeft":"-308,3",
+   "Interfaces View_Layers":"/processing_system7_0_FCLK_CLK0:false|/processing_system7_0_FCLK_RESET0_N1:false|",
+   "Interfaces View_ScaleFactor":"1.0",
+   "Interfaces View_TopLeft":"-378,-176",
+   "No Loops_ExpandedHierarchyInLayout":"",
+   "No Loops_Layers":"/processing_system7_0_FCLK_CLK0:true|/processing_system7_0_FCLK_RESET0_N1:true|",
+   "No Loops_Layout":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0 TLS
+#  -string -flagsOSRD
+preplace port DDR -pg 1 -lvl 3 -x 550 -y 60 -defaultsOSRD
+preplace port FIXED_IO -pg 1 -lvl 3 -x 550 -y 90 -defaultsOSRD
+preplace port port-id_hs -pg 1 -lvl 3 -x 550 -y 300 -defaultsOSRD
+preplace port port-id_vs -pg 1 -lvl 3 -x 550 -y 330 -defaultsOSRD
+preplace portBus led -pg 1 -lvl 3 -x 550 -y 270 -defaultsOSRD
+preplace portBus red -pg 1 -lvl 3 -x 550 -y 360 -defaultsOSRD
+preplace portBus green -pg 1 -lvl 3 -x 550 -y 390 -defaultsOSRD
+preplace portBus blue -pg 1 -lvl 3 -x 550 -y 420 -defaultsOSRD
+preplace inst top_m_0 -pg 1 -lvl 1 -x 140 -y 210 -swap {0 1 2 3 4 5 6 7 9 13 11 8 12 14 10} -defaultsOSRD -pinDir clk_i right -pinY clk_i 20R -pinDir nrst_i right -pinY nrst_i 40R -pinBusDir led right -pinBusY led 60R -pinDir vga_hs_o right -pinY vga_hs_o 90R -pinDir vga_vs_o right -pinY vga_vs_o 120R -pinBusDir vga_red_o right -pinBusY vga_red_o 150R -pinBusDir vga_green_o right -pinBusY vga_green_o 180R -pinBusDir vga_blue_o right -pinBusY vga_blue_o 210R -pinDir bram_wr_clk_o right -pinY bram_wr_clk_o 310R -pinDir bram_rd_clk_o right -pinY bram_rd_clk_o 410R -pinDir bram_we_o right -pinY bram_we_o 350R -pinBusDir bram_wr_addr_o right -pinBusY bram_wr_addr_o 290R -pinBusDir bram_rd_addr_o right -pinBusY bram_rd_addr_o 390R -pinBusDir bram_data_i right -pinBusY bram_data_i 430R -pinBusDir bram_data_o right -pinBusY bram_data_o 330R
+preplace inst blk_mem_gen_0 -pg 1 -lvl 2 -x 420 -y 460 -defaultsOSRD -pinDir BRAM_PORTA left -pinY BRAM_PORTA 20L -pinDir BRAM_PORTA.addra left -pinY BRAM_PORTA.addra 40L -pinDir BRAM_PORTA.clka left -pinY BRAM_PORTA.clka 60L -pinDir BRAM_PORTA.dina left -pinY BRAM_PORTA.dina 80L -pinDir BRAM_PORTA.wea left -pinY BRAM_PORTA.wea 100L -pinDir BRAM_PORTB left -pinY BRAM_PORTB 120L -pinDir BRAM_PORTB.addrb left -pinY BRAM_PORTB.addrb 140L -pinDir BRAM_PORTB.clkb left -pinY BRAM_PORTB.clkb 160L -pinDir BRAM_PORTB.doutb left -pinY BRAM_PORTB.doutb 180L
+preplace inst processing_system7_0 -pg 1 -lvl 1 -x 140 -y 40 -swap {0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 24 23} -defaultsOSRD -pinDir DDR right -pinY DDR 20R -pinDir FIXED_IO right -pinY FIXED_IO 50R -pinDir FCLK_CLK0 right -pinY FCLK_CLK0 90R -pinDir FCLK_RESET0_N right -pinY FCLK_RESET0_N 70R
+preplace netloc blk_mem_gen_0_doutb 1 1 1 N 640
+preplace netloc processing_system7_0_FCLK_CLK0 1 1 1 290 130n
+preplace netloc processing_system7_0_FCLK_RESET0_N1 1 1 1 310 110n
+preplace netloc top_m_0_bram_data_o 1 1 1 N 540
+preplace netloc top_m_0_bram_rd_addr_o 1 1 1 N 600
+preplace netloc top_m_0_bram_rd_clk_o 1 1 1 N 620
+preplace netloc top_m_0_bram_we_o 1 1 1 N 560
+preplace netloc top_m_0_bram_wr_addr_o 1 1 1 N 500
+preplace netloc top_m_0_bram_wr_clk_o 1 1 1 N 520
+preplace netloc top_m_0_led 1 1 2 NJ 270 NJ
+preplace netloc top_m_0_vga_blue_o 1 1 2 NJ 420 NJ
+preplace netloc top_m_0_vga_green_o 1 1 2 NJ 390 NJ
+preplace netloc top_m_0_vga_hs_o 1 1 2 NJ 300 NJ
+preplace netloc top_m_0_vga_red_o 1 1 2 NJ 360 NJ
+preplace netloc top_m_0_vga_vs_o 1 1 2 NJ 330 NJ
+preplace netloc processing_system7_0_DDR 1 1 2 NJ 60 NJ
+preplace netloc processing_system7_0_FIXED_IO 1 1 2 NJ 90 NJ
+levelinfo -pg 1 0 140 420 550
+pagesize -pg 1 -db -bbox -sgen 0 0 670 700
+",
+   "No Loops_ScaleFactor":"0.709353",
+   "No Loops_TopLeft":"-522,4",
+   "Reduced Jogs_ScaleFactor":"0.719708",
+   "Reduced Jogs_TopLeft":"-431,3",
    "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0 TLS
 #  -string -flagsOSRD
-preplace port DDR -pg 1 -lvl 3 -x 690 -y 470 -defaultsOSRD
-preplace port FIXED_IO -pg 1 -lvl 3 -x 690 -y 500 -defaultsOSRD
-preplace port port-id_hs -pg 1 -lvl 3 -x 690 -y 80 -defaultsOSRD
-preplace port port-id_vs -pg 1 -lvl 3 -x 690 -y 440 -defaultsOSRD
-preplace portBus led -pg 1 -lvl 3 -x 690 -y 50 -defaultsOSRD
-preplace portBus red -pg 1 -lvl 3 -x 690 -y 110 -defaultsOSRD
-preplace portBus green -pg 1 -lvl 3 -x 690 -y 140 -defaultsOSRD
-preplace portBus blue -pg 1 -lvl 3 -x 690 -y 170 -defaultsOSRD
+preplace port DDR -pg 1 -lvl 3 -x 680 -y 470 -defaultsOSRD
+preplace port FIXED_IO -pg 1 -lvl 3 -x 680 -y 500 -defaultsOSRD
+preplace port port-id_hs -pg 1 -lvl 3 -x 680 -y 80 -defaultsOSRD
+preplace port port-id_vs -pg 1 -lvl 3 -x 680 -y 440 -defaultsOSRD
+preplace portBus led -pg 1 -lvl 3 -x 680 -y 50 -defaultsOSRD
+preplace portBus red -pg 1 -lvl 3 -x 680 -y 110 -defaultsOSRD
+preplace portBus green -pg 1 -lvl 3 -x 680 -y 140 -defaultsOSRD
+preplace portBus blue -pg 1 -lvl 3 -x 680 -y 170 -defaultsOSRD
 preplace inst top_m_0 -pg 1 -lvl 1 -x 220 -y 170 -defaultsOSRD
 preplace inst blk_mem_gen_0 -pg 1 -lvl 2 -x 550 -y 300 -defaultsOSRD
 preplace inst processing_system7_0 -pg 1 -lvl 1 -x 220 -y 500 -defaultsOSRD
-preplace netloc processing_system7_0_FCLK_RESET0_N1 1 0 2 20 350 410
+preplace netloc blk_mem_gen_0_doutb 1 0 2 40 380 NJ
+preplace netloc processing_system7_0_FCLK_CLK0 1 0 2 30 390 400
+preplace netloc processing_system7_0_FCLK_RESET0_N1 1 0 2 20 400 410
+preplace netloc top_m_0_bram_data_o 1 1 1 N 280
+preplace netloc top_m_0_bram_rd_addr_o 1 1 1 400 260n
+preplace netloc top_m_0_bram_rd_clk_o 1 1 1 410 200n
+preplace netloc top_m_0_bram_we_o 1 1 1 420 220n
+preplace netloc top_m_0_bram_wr_addr_o 1 1 1 N 240
+preplace netloc top_m_0_bram_wr_clk_o 1 1 1 440 180n
 preplace netloc top_m_0_led 1 1 2 440J 50 NJ
 preplace netloc top_m_0_vga_blue_o 1 1 2 NJ 160 660J
 preplace netloc top_m_0_vga_green_o 1 1 2 NJ 140 NJ
 preplace netloc top_m_0_vga_hs_o 1 1 2 NJ 80 NJ
 preplace netloc top_m_0_vga_red_o 1 1 2 440J 110 NJ
-preplace netloc top_m_0_vga_vs_o 1 1 2 NJ 100 670J
-preplace netloc processing_system7_0_FCLK_CLK0 1 0 2 40 340 400
-preplace netloc top_m_0_bram_wr_clk_o 1 1 1 440 180n
-preplace netloc top_m_0_bram_rd_clk_o 1 1 1 420 200n
-preplace netloc top_m_0_bram_we_o 1 1 1 430 220n
-preplace netloc top_m_0_bram_wr_addr_o 1 1 1 N 240
-preplace netloc top_m_0_bram_rd_addr_o 1 1 1 410 260n
-preplace netloc top_m_0_bram_data_o 1 1 1 N 280
-preplace netloc blk_mem_gen_0_doutb 1 0 2 30 380 NJ
+preplace netloc top_m_0_vga_vs_o 1 1 2 430J 440 NJ
 preplace netloc processing_system7_0_DDR 1 1 2 NJ 470 NJ
 preplace netloc processing_system7_0_FIXED_IO 1 1 2 440J 500 NJ
-levelinfo -pg 1 0 220 550 690
-pagesize -pg 1 -db -bbox -sgen 0 0 810 590
+levelinfo -pg 1 0 220 550 680
+pagesize -pg 1 -db -bbox -sgen 0 0 800 590
 "
 }
 {
