@@ -15,4 +15,13 @@ set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==block_desig
 # IP: bd/block_design/ip/block_design_processing_system7_0_1/block_design_processing_system7_0_1.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==block_design_processing_system7_0_1 || ORIG_REF_NAME==block_design_processing_system7_0_1} -quiet] -quiet
 
+# IP: bd/block_design/ip/block_design_blk_mem_gen_1_0/block_design_blk_mem_gen_1_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==block_design_blk_mem_gen_1_0 || ORIG_REF_NAME==block_design_blk_mem_gen_1_0} -quiet] -quiet
+
+# IP: bd/block_design/ip/block_design_div_gen_0_0/block_design_div_gen_0_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==block_design_div_gen_0_0 || ORIG_REF_NAME==block_design_div_gen_0_0} -quiet] -quiet
+
+# IP: bd/block_design/ip/block_design_xlslice_0_0/block_design_xlslice_0_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==block_design_xlslice_0_0 || ORIG_REF_NAME==block_design_xlslice_0_0} -quiet] -quiet
+
 # XDC: /home/colin/projects/pkgpu/vivado_proj/vivado_proj.gen/sources_1/bd/block_design/block_design_ooc.xdc

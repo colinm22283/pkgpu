@@ -31,12 +31,9 @@ module vga_controller_m #(
 
     output wire bram_wr_clk_o,
     output wire bram_rd_clk_o,
-
     output wire bram_we_o,
-
     output wire [`BRAM_ADDR] bram_wr_addr_o,
     output wire [`BRAM_ADDR] bram_rd_addr_o,
-
     input  wire [`PIXEL] bram_data_i,
     output wire [`PIXEL] bram_data_o
 );
@@ -182,8 +179,13 @@ module vga_controller_m #(
 
                 if (hpos == HTOT) begin
                     if (vpos == VTOT) begin
-                        pos <= 0;
+                        pos  <= 0;
                         vpos <= 0;
+
+                        if (!swap_i && swap_queued) begin
+                            swapped <= !swapped;
+                            swap_queued <= 0;
+                        end
                     end
                     else begin
                         vpos <= vpos + 1;
@@ -203,12 +205,6 @@ module vga_controller_m #(
 
                 if (hpos < WIDTH && vpos < HEIGHT) begin
                     pos <= pos + 1;
-                end
-                else begin
-                    if (!swap_i && swap_queued) begin
-                        swapped <= !swapped;
-                        swap_queued <= 0;
-                    end
                 end
             end
             else clk_div <= clk_div + 1;

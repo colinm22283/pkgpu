@@ -4,8 +4,8 @@
 // Tool Version: Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
 // Date        : Sat Jul 26 02:42:01 2025
 // Host        : colin-pc-gentoo running 64-bit Gentoo Linux
-// Command     : write_verilog -force -mode synth_stub
-//               /home/colin/projects/pkgpu/vivado_proj/vivado_proj.gen/sources_1/bd/block_design/ip/block_design_blk_mem_gen_0_0/block_design_blk_mem_gen_0_0_stub.v
+// Command     : write_verilog -force -mode synth_stub -rename_top block_design_blk_mem_gen_0_0 -prefix
+//               block_design_blk_mem_gen_0_0_ block_design_blk_mem_gen_0_0_stub.v
 // Design      : block_design_blk_mem_gen_0_0
 // Purpose     : Stub declaration of top-level module interface
 // Device      : xc7z020clg400-3

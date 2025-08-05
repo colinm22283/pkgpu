@@ -2,7 +2,7 @@
 //Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-//Date        : Sat Jul 26 03:47:59 2025
+//Date        : Sat Aug  2 00:12:31 2025
 //Host        : colin-pc-gentoo running 64-bit Gentoo Linux
 //Command     : generate_target block_design.bd
 //Design      : block_design
@@ -10,7 +10,7 @@
 //--------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
 
-(* CORE_GENERATION_INFO = "block_design,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=block_design,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=3,numReposBlks=3,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=1,numPkgbdBlks=0,bdsource=USER,da_board_cnt=1,da_clkrst_cnt=2,da_ps7_cnt=3,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "block_design.hwdef" *) 
+(* CORE_GENERATION_INFO = "block_design,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=block_design,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=6,numReposBlks=6,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=1,numPkgbdBlks=0,bdsource=USER,da_board_cnt=1,da_clkrst_cnt=2,da_ps7_cnt=3,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "block_design.hwdef" *) 
 module block_design
    (DDR_addr,
     DDR_ba,
@@ -89,7 +89,10 @@ module block_design
   wire FIXED_IO_ps_porb;
   wire FIXED_IO_ps_srstb;
   wire [5:0]blk_mem_gen_0_doutb;
+  wire [31:0]blk_mem_gen_1_doutb;
   wire [3:0]blue;
+  wire [63:0]div_gen_0_m_axis_dout_tdata;
+  wire div_gen_0_m_axis_dout_tvalid;
   wire [3:0]green;
   wire hs;
   wire [3:0]led;
@@ -102,7 +105,17 @@ module block_design
   wire top_m_0_bram_we_o;
   wire [17:0]top_m_0_bram_wr_addr_o;
   wire top_m_0_bram_wr_clk_o;
+  wire [31:0]top_m_0_depth_data_o;
+  wire [16:0]top_m_0_depth_rd_addr_o;
+  wire top_m_0_depth_rd_clk_o;
+  wire top_m_0_depth_we_o;
+  wire [16:0]top_m_0_depth_wr_addr_o;
+  wire top_m_0_depth_wr_clk_o;
+  wire [31:0]top_m_0_div1_a_o;
+  wire [31:0]top_m_0_div1_b_o;
+  wire top_m_0_div1_valid_o;
   wire vs;
+  wire [31:0]xlslice_0_Dout;
 
   block_design_blk_mem_gen_0_0 blk_mem_gen_0
        (.addra(top_m_0_bram_wr_addr_o),
@@ -112,6 +125,22 @@ module block_design
         .dina(top_m_0_bram_data_o),
         .doutb(blk_mem_gen_0_doutb),
         .wea(top_m_0_bram_we_o));
+  block_design_blk_mem_gen_1_0 blk_mem_gen_1
+       (.addra(top_m_0_depth_wr_addr_o),
+        .addrb(top_m_0_depth_rd_addr_o),
+        .clka(top_m_0_depth_wr_clk_o),
+        .clkb(top_m_0_depth_rd_clk_o),
+        .dina(top_m_0_depth_data_o),
+        .doutb(blk_mem_gen_1_doutb),
+        .wea(top_m_0_depth_we_o));
+  block_design_div_gen_0_0 div_gen_0
+       (.aclk(processing_system7_0_FCLK_CLK0),
+        .m_axis_dout_tdata(div_gen_0_m_axis_dout_tdata),
+        .m_axis_dout_tvalid(div_gen_0_m_axis_dout_tvalid),
+        .s_axis_dividend_tdata(top_m_0_div1_a_o),
+        .s_axis_dividend_tvalid(top_m_0_div1_valid_o),
+        .s_axis_divisor_tdata(top_m_0_div1_b_o),
+        .s_axis_divisor_tvalid(top_m_0_div1_valid_o));
   block_design_processing_system7_0_1 processing_system7_0
        (.DDR_Addr(DDR_addr),
         .DDR_BankAddr(DDR_ba),
@@ -137,14 +166,26 @@ module block_design
         .PS_PORB(FIXED_IO_ps_porb),
         .PS_SRSTB(FIXED_IO_ps_srstb));
   block_design_top_m_0_0 top_m_0
-       (.bram_data_i(blk_mem_gen_0_doutb),
-        .bram_data_o(top_m_0_bram_data_o),
-        .bram_rd_addr_o(top_m_0_bram_rd_addr_o),
-        .bram_rd_clk_o(top_m_0_bram_rd_clk_o),
-        .bram_we_o(top_m_0_bram_we_o),
-        .bram_wr_addr_o(top_m_0_bram_wr_addr_o),
-        .bram_wr_clk_o(top_m_0_bram_wr_clk_o),
-        .clk_i(processing_system7_0_FCLK_CLK0),
+       (.clk_i(processing_system7_0_FCLK_CLK0),
+        .depth_data_i(blk_mem_gen_1_doutb),
+        .depth_data_o(top_m_0_depth_data_o),
+        .depth_rd_addr_o(top_m_0_depth_rd_addr_o),
+        .depth_rd_clk_o(top_m_0_depth_rd_clk_o),
+        .depth_we_o(top_m_0_depth_we_o),
+        .depth_wr_addr_o(top_m_0_depth_wr_addr_o),
+        .depth_wr_clk_o(top_m_0_depth_wr_clk_o),
+        .div1_a_o(top_m_0_div1_a_o),
+        .div1_b_o(top_m_0_div1_b_o),
+        .div1_o_i(xlslice_0_Dout),
+        .div1_valid_i(div_gen_0_m_axis_dout_tvalid),
+        .div1_valid_o(top_m_0_div1_valid_o),
+        .frame_data_i(blk_mem_gen_0_doutb),
+        .frame_data_o(top_m_0_bram_data_o),
+        .frame_rd_addr_o(top_m_0_bram_rd_addr_o),
+        .frame_rd_clk_o(top_m_0_bram_rd_clk_o),
+        .frame_we_o(top_m_0_bram_we_o),
+        .frame_wr_addr_o(top_m_0_bram_wr_addr_o),
+        .frame_wr_clk_o(top_m_0_bram_wr_clk_o),
         .led(led),
         .nrst_i(processing_system7_0_FCLK_RESET0_N1),
         .vga_blue_o(blue),
@@ -152,4 +193,7 @@ module block_design
         .vga_hs_o(hs),
         .vga_red_o(red),
         .vga_vs_o(vs));
+  block_design_xlslice_0_0 xlslice_0
+       (.Din(div_gen_0_m_axis_dout_tdata),
+        .Dout(xlslice_0_Dout));
 endmodule

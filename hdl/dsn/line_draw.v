@@ -1,6 +1,8 @@
 `include "bus/defs.v"
 
-module line_draw_m(
+module line_draw_m#(
+    parameter FRAME_ADDR = 0
+) (
     input  wire clk_i,
     input  wire nrst_i,
 
@@ -138,7 +140,7 @@ module line_draw_m(
                     if (port_i[`BUS_ACK]) state <= STATE_WACK;
 
                     port_o[`BUS_REQ] <= 1;
-                    port_o[`BUS_ADDR] <= cury * 320 + curx;
+                    port_o[`BUS_ADDR] <= FRAME_ADDR + cury * 320 + curx;
                 end
 
                 STATE_WACK: begin

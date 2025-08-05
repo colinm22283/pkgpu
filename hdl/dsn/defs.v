@@ -9,3 +9,6 @@
 
 `define BRAM_ADDR_WIDTH 18
 `define BRAM_ADDR `BRAM_ADDR_WIDTH - 1:0
+
+`define FRAME_ADDR 20'h00000
+`define DEPTH_ADDR 20'h12c00

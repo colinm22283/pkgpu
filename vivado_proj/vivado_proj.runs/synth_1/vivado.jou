@@ -3,8 +3,8 @@
 # SW Build 6140274 on Wed May 21 22:58:25 MDT 2025
 # IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
 # SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
-# Start of session at: Sat Jul 26 03:49:56 2025
-# Process ID         : 3289218
+# Start of session at: Sat Aug  2 00:13:23 2025
+# Process ID         : 1472187
 # Current directory  : /home/colin/projects/pkgpu/vivado_proj/vivado_proj.runs/synth_1
 # Command line       : vivado -log block_design_wrapper.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source block_design_wrapper.tcl
 # Log file           : /home/colin/projects/pkgpu/vivado_proj/vivado_proj.runs/synth_1/block_design_wrapper.vds
@@ -13,12 +13,12 @@
 # Platform           : Gentoo
 # Operating System   : Gentoo Linux
 # Processor Detail   : 12th Gen Intel(R) Core(TM) i7-1260P
-# CPU Frequency      : 2095.828 MHz
+# CPU Frequency      : 1486.720 MHz
 # CPU Physical cores : 12
 # CPU Logical cores  : 16
 # Host memory        : 33343 MB
 # Swap memory        : 42949 MB
 # Total Virtual      : 76292 MB
-# Available Virtual  : 66986 MB
+# Available Virtual  : 67774 MB
 #-----------------------------------------------------------
 source block_design_wrapper.tcl -notrace

@@ -1,6 +1,7 @@
 TBS+=bus
 TBS+=frame_buffer
 TBS+=line
+TBS+=rast
 
 .PHONY: all
 all: $(foreach t, $(TBS), run-$t)

@@ -16,6 +16,7 @@ HDL_FILES+=bus/ram.v
 HDL_FILES+=bus/dma.v
 
 HDL_FILES+=line_draw.v
+HDL_FILES+=rasterizer.v
 
 HDL_FILES_FULL=$(foreach h, $(HDL_FILES), $(SRC_DIR)/$h)
 

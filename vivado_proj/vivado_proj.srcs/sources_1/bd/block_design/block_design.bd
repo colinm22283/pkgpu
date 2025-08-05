@@ -13,7 +13,10 @@
     "design_tree": {
       "top_m_0": "",
       "blk_mem_gen_0": "",
-      "processing_system7_0": ""
+      "processing_system7_0": "",
+      "blk_mem_gen_1": "",
+      "div_gen_0": "",
+      "xlslice_0": ""
     },
     "interface_ports": {
       "DDR": {
@@ -321,34 +324,98 @@
             "left": "3",
             "right": "0"
           },
-          "bram_wr_clk_o": {
+          "frame_wr_clk_o": {
             "direction": "O"
           },
-          "bram_rd_clk_o": {
+          "frame_rd_clk_o": {
             "direction": "O"
           },
-          "bram_we_o": {
+          "frame_we_o": {
             "direction": "O"
           },
-          "bram_wr_addr_o": {
+          "frame_wr_addr_o": {
             "direction": "O",
             "left": "17",
             "right": "0"
           },
-          "bram_rd_addr_o": {
+          "frame_rd_addr_o": {
             "direction": "O",
             "left": "17",
             "right": "0"
           },
-          "bram_data_i": {
+          "frame_data_i": {
             "direction": "I",
             "left": "5",
             "right": "0"
           },
-          "bram_data_o": {
+          "frame_data_o": {
             "direction": "O",
             "left": "5",
             "right": "0"
+          },
+          "depth_wr_clk_o": {
+            "direction": "O"
+          },
+          "depth_rd_clk_o": {
+            "direction": "O"
+          },
+          "depth_we_o": {
+            "direction": "O"
+          },
+          "depth_wr_addr_o": {
+            "direction": "O",
+            "left": "16",
+            "right": "0"
+          },
+          "depth_rd_addr_o": {
+            "direction": "O",
+            "left": "16",
+            "right": "0"
+          },
+          "depth_data_i": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "depth_data_o": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "div1_a_o": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "div1_b_o": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "div1_valid_o": {
+            "direction": "O",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "user_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "default_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "block_design_processing_system7_0_1_FCLK_CLK0",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "div1_o_i": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "div1_valid_i": {
+            "direction": "I"
           }
         }
       },
@@ -389,6 +456,9 @@
           },
           "Remaining_Memory_Locations": {
             "value": "33"
+          },
+          "Use_RSTB_Pin": {
+            "value": "false"
           },
           "Write_Depth_A": {
             "value": "153600"
@@ -506,6 +576,93 @@
             "value": "0"
           }
         }
+      },
+      "blk_mem_gen_1": {
+        "vlnv": "xilinx.com:ip:blk_mem_gen:8.4",
+        "ip_revision": "11",
+        "xci_name": "block_design_blk_mem_gen_1_0",
+        "xci_path": "ip/block_design_blk_mem_gen_1_0/block_design_blk_mem_gen_1_0.xci",
+        "inst_hier_path": "blk_mem_gen_1",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "Enable_A": {
+            "value": "Always_Enabled"
+          },
+          "Enable_B": {
+            "value": "Always_Enabled"
+          },
+          "Fill_Remaining_Memory_Locations": {
+            "value": "true"
+          },
+          "Memory_Type": {
+            "value": "Simple_Dual_Port_RAM"
+          },
+          "Write_Depth_A": {
+            "value": "76800"
+          },
+          "use_bram_block": {
+            "value": "Stand_Alone"
+          }
+        }
+      },
+      "div_gen_0": {
+        "vlnv": "xilinx.com:ip:div_gen:5.1",
+        "ip_revision": "24",
+        "xci_name": "block_design_div_gen_0_0",
+        "xci_path": "ip/block_design_div_gen_0_0/block_design_div_gen_0_0.xci",
+        "inst_hier_path": "div_gen_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "FlowControl": {
+            "value": "NonBlocking"
+          },
+          "algorithm_type": {
+            "value": "Radix2"
+          },
+          "clocks_per_division": {
+            "value": "1"
+          },
+          "dividend_and_quotient_width": {
+            "value": "32"
+          },
+          "divisor_width": {
+            "value": "32"
+          },
+          "fractional_width": {
+            "value": "32"
+          },
+          "latency": {
+            "value": "36"
+          },
+          "latency_configuration": {
+            "value": "Automatic"
+          },
+          "operand_sign": {
+            "value": "Signed"
+          },
+          "remainder_type": {
+            "value": "Remainder"
+          }
+        }
+      },
+      "xlslice_0": {
+        "vlnv": "xilinx.com:ip:xlslice:1.0",
+        "ip_revision": "5",
+        "xci_name": "block_design_xlslice_0_0",
+        "xci_path": "ip/block_design_xlslice_0_0/block_design_xlslice_0_0.xci",
+        "inst_hier_path": "xlslice_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "DIN_FROM": {
+            "value": "63"
+          },
+          "DIN_TO": {
+            "value": "32"
+          },
+          "DIN_WIDTH": {
+            "value": "64"
+          }
+        }
       }
     },
     "interface_nets": {
@@ -526,12 +683,31 @@
       "blk_mem_gen_0_doutb": {
         "ports": [
           "blk_mem_gen_0/doutb",
-          "top_m_0/bram_data_i"
+          "top_m_0/frame_data_i"
+        ]
+      },
+      "blk_mem_gen_1_doutb": {
+        "ports": [
+          "blk_mem_gen_1/doutb",
+          "top_m_0/depth_data_i"
+        ]
+      },
+      "div_gen_0_m_axis_dout_tdata": {
+        "ports": [
+          "div_gen_0/m_axis_dout_tdata",
+          "xlslice_0/Din"
+        ]
+      },
+      "div_gen_0_m_axis_dout_tvalid": {
+        "ports": [
+          "div_gen_0/m_axis_dout_tvalid",
+          "top_m_0/div1_valid_i"
         ]
       },
       "processing_system7_0_FCLK_CLK0": {
         "ports": [
           "processing_system7_0/FCLK_CLK0",
+          "div_gen_0/aclk",
           "top_m_0/clk_i"
         ]
       },
@@ -543,38 +719,93 @@
       },
       "top_m_0_bram_data_o": {
         "ports": [
-          "top_m_0/bram_data_o",
+          "top_m_0/frame_data_o",
           "blk_mem_gen_0/dina"
         ]
       },
       "top_m_0_bram_rd_addr_o": {
         "ports": [
-          "top_m_0/bram_rd_addr_o",
+          "top_m_0/frame_rd_addr_o",
           "blk_mem_gen_0/addrb"
         ]
       },
       "top_m_0_bram_rd_clk_o": {
         "ports": [
-          "top_m_0/bram_rd_clk_o",
+          "top_m_0/frame_rd_clk_o",
           "blk_mem_gen_0/clkb"
         ]
       },
       "top_m_0_bram_we_o": {
         "ports": [
-          "top_m_0/bram_we_o",
+          "top_m_0/frame_we_o",
           "blk_mem_gen_0/wea"
         ]
       },
       "top_m_0_bram_wr_addr_o": {
         "ports": [
-          "top_m_0/bram_wr_addr_o",
+          "top_m_0/frame_wr_addr_o",
           "blk_mem_gen_0/addra"
         ]
       },
       "top_m_0_bram_wr_clk_o": {
         "ports": [
-          "top_m_0/bram_wr_clk_o",
+          "top_m_0/frame_wr_clk_o",
           "blk_mem_gen_0/clka"
+        ]
+      },
+      "top_m_0_depth_data_o": {
+        "ports": [
+          "top_m_0/depth_data_o",
+          "blk_mem_gen_1/dina"
+        ]
+      },
+      "top_m_0_depth_rd_addr_o": {
+        "ports": [
+          "top_m_0/depth_rd_addr_o",
+          "blk_mem_gen_1/addrb"
+        ]
+      },
+      "top_m_0_depth_rd_clk_o": {
+        "ports": [
+          "top_m_0/depth_rd_clk_o",
+          "blk_mem_gen_1/clkb"
+        ]
+      },
+      "top_m_0_depth_we_o": {
+        "ports": [
+          "top_m_0/depth_we_o",
+          "blk_mem_gen_1/wea"
+        ]
+      },
+      "top_m_0_depth_wr_addr_o": {
+        "ports": [
+          "top_m_0/depth_wr_addr_o",
+          "blk_mem_gen_1/addra"
+        ]
+      },
+      "top_m_0_depth_wr_clk_o": {
+        "ports": [
+          "top_m_0/depth_wr_clk_o",
+          "blk_mem_gen_1/clka"
+        ]
+      },
+      "top_m_0_div1_a_o": {
+        "ports": [
+          "top_m_0/div1_a_o",
+          "div_gen_0/s_axis_dividend_tdata"
+        ]
+      },
+      "top_m_0_div1_b_o": {
+        "ports": [
+          "top_m_0/div1_b_o",
+          "div_gen_0/s_axis_divisor_tdata"
+        ]
+      },
+      "top_m_0_div1_valid_o": {
+        "ports": [
+          "top_m_0/div1_valid_o",
+          "div_gen_0/s_axis_dividend_tvalid",
+          "div_gen_0/s_axis_divisor_tvalid"
         ]
       },
       "top_m_0_led": {
@@ -611,6 +842,12 @@
         "ports": [
           "top_m_0/vga_vs_o",
           "vs"
+        ]
+      },
+      "xlslice_0_Dout": {
+        "ports": [
+          "xlslice_0/Dout",
+          "top_m_0/div1_o_i"
         ]
       }
     }

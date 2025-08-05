@@ -1,0 +1,5 @@
+vhdl xil_defaultlib  \
+"../../../bd/block_design/ip/block_design_div_gen_0_0/sim/block_design_div_gen_0_0.vhd" \
+
+# Do not sort compile order
+nosort

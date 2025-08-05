@@ -3,8 +3,8 @@
 # SW Build 6140274 on Wed May 21 22:58:25 MDT 2025
 # IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
 # SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
-# Start of session at: Sat Jul 26 03:48:04 2025
-# Process ID         : 3288620
+# Start of session at: Sat Aug  2 00:12:34 2025
+# Process ID         : 1471760
 # Current directory  : /home/colin/projects/pkgpu/vivado_proj/vivado_proj.runs/block_design_top_m_0_0_synth_1
 # Command line       : vivado -log block_design_top_m_0_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source block_design_top_m_0_0.tcl
 # Log file           : /home/colin/projects/pkgpu/vivado_proj/vivado_proj.runs/block_design_top_m_0_0_synth_1/block_design_top_m_0_0.vds
@@ -13,13 +13,13 @@
 # Platform           : Gentoo
 # Operating System   : Gentoo Linux
 # Processor Detail   : 12th Gen Intel(R) Core(TM) i7-1260P
-# CPU Frequency      : 430.266 MHz
+# CPU Frequency      : 4269.121 MHz
 # CPU Physical cores : 12
 # CPU Logical cores  : 16
 # Host memory        : 33343 MB
 # Swap memory        : 42949 MB
 # Total Virtual      : 76292 MB
-# Available Virtual  : 66979 MB
+# Available Virtual  : 67751 MB
 #-----------------------------------------------------------
 source block_design_top_m_0_0.tcl -notrace
 INFO: [IP_Flow 19-234] Refreshing IP repositories
@@ -32,33 +32,90 @@ INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020
 INFO: [Device 21-403] Loading part xc7z020clg400-3
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 3288698
+INFO: [Synth 8-7075] Helper process launched with PID 1471807
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 2121.992 ; gain = 441.711 ; free physical = 14227 ; free virtual = 62739
+Starting RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:03 . Memory (MB): peak = 2122.688 ; gain = 439.797 ; free physical = 12432 ; free virtual = 63333
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-6157] synthesizing module 'block_design_top_m_0_0' [/home/colin/projects/pkgpu/vivado_proj/vivado_proj.gen/sources_1/bd/block_design/ip/block_design_top_m_0_0/synth/block_design_top_m_0_0.v:53]
-INFO: [Synth 8-6157] synthesizing module 'top_m' [/home/colin/projects/pkgpu/hdl/dsn/top.v:4]
+INFO: [Synth 8-6157] synthesizing module 'top_m' [/home/colin/projects/pkgpu/hdl/dsn/top.v:6]
 INFO: [Synth 8-6157] synthesizing module 'busint_multi_m' [/home/colin/projects/pkgpu/hdl/dsn/bus/busint_multi.v:3]
-	Parameter PORT_COUNT bound to: 3 - type: integer 
+	Parameter PORT_COUNT bound to: 4 - type: integer 
 	Parameter CHANNELS bound to: 2 - type: integer 
 INFO: [Synth 8-6155] done synthesizing module 'busint_multi_m' (0#1) [/home/colin/projects/pkgpu/hdl/dsn/bus/busint_multi.v:3]
 INFO: [Synth 8-6157] synthesizing module 'vga_controller_m' [/home/colin/projects/pkgpu/hdl/dsn/vga_controller.v:4]
+	Parameter ADDRESS bound to: 20'b00000000000000000000 
 INFO: [Synth 8-6157] synthesizing module 'busterm_m' [/home/colin/projects/pkgpu/hdl/dsn/bus/busterm.v:3]
-	Parameter ADDRESS bound to: 0 - type: integer 
+	Parameter ADDRESS bound to: 20'b00000000000000000000 
 	Parameter SIZE bound to: 115201 - type: integer 
 INFO: [Synth 8-6155] done synthesizing module 'busterm_m' (0#1) [/home/colin/projects/pkgpu/hdl/dsn/bus/busterm.v:3]
 INFO: [Synth 8-6155] done synthesizing module 'vga_controller_m' (0#1) [/home/colin/projects/pkgpu/hdl/dsn/vga_controller.v:4]
 INFO: [Synth 8-6157] synthesizing module 'line_draw_m' [/home/colin/projects/pkgpu/hdl/dsn/line_draw.v:3]
-INFO: [Synth 8-155] case statement is not full and has no default [/home/colin/projects/pkgpu/hdl/dsn/line_draw.v:55]
+	Parameter FRAME_ADDR bound to: 20'b00000000000000000000 
+INFO: [Synth 8-155] case statement is not full and has no default [/home/colin/projects/pkgpu/hdl/dsn/line_draw.v:57]
 INFO: [Synth 8-6155] done synthesizing module 'line_draw_m' (0#1) [/home/colin/projects/pkgpu/hdl/dsn/line_draw.v:3]
-INFO: [Synth 8-6155] done synthesizing module 'top_m' (0#1) [/home/colin/projects/pkgpu/hdl/dsn/top.v:4]
+INFO: [Synth 8-6157] synthesizing module 'rasterizer_m' [/home/colin/projects/pkgpu/hdl/dsn/rasterizer.v:4]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/colin/projects/pkgpu/hdl/dsn/rasterizer.v:146]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/colin/projects/pkgpu/hdl/dsn/rasterizer.v:132]
+INFO: [Synth 8-6155] done synthesizing module 'rasterizer_m' (0#1) [/home/colin/projects/pkgpu/hdl/dsn/rasterizer.v:4]
+WARNING: [Synth 8-689] width (16) of port connection 'p1x' does not match port width (32) of module 'rasterizer_m' [/home/colin/projects/pkgpu/hdl/dsn/top.v:149]
+WARNING: [Synth 8-689] width (16) of port connection 'p1y' does not match port width (32) of module 'rasterizer_m' [/home/colin/projects/pkgpu/hdl/dsn/top.v:150]
+WARNING: [Synth 8-689] width (16) of port connection 'p2x' does not match port width (32) of module 'rasterizer_m' [/home/colin/projects/pkgpu/hdl/dsn/top.v:151]
+WARNING: [Synth 8-689] width (16) of port connection 'p2y' does not match port width (32) of module 'rasterizer_m' [/home/colin/projects/pkgpu/hdl/dsn/top.v:152]
+WARNING: [Synth 8-689] width (16) of port connection 'p3x' does not match port width (32) of module 'rasterizer_m' [/home/colin/projects/pkgpu/hdl/dsn/top.v:153]
+WARNING: [Synth 8-689] width (16) of port connection 'p3y' does not match port width (32) of module 'rasterizer_m' [/home/colin/projects/pkgpu/hdl/dsn/top.v:154]
+INFO: [Synth 8-6155] done synthesizing module 'top_m' (0#1) [/home/colin/projects/pkgpu/hdl/dsn/top.v:6]
 INFO: [Synth 8-6155] done synthesizing module 'block_design_top_m_0_0' (0#1) [/home/colin/projects/pkgpu/vivado_proj/vivado_proj.gen/sources_1/bd/block_design/ip/block_design_top_m_0_0/synth/block_design_top_m_0_0.v:53]
-WARNING: [Synth 8-7137] Register dx_reg in module line_draw_m has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/colin/projects/pkgpu/hdl/dsn/line_draw.v:61]
-WARNING: [Synth 8-7137] Register dy_reg in module line_draw_m has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/colin/projects/pkgpu/hdl/dsn/line_draw.v:62]
-WARNING: [Synth 8-7137] Register port_o_reg in module line_draw_m has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/colin/projects/pkgpu/hdl/dsn/line_draw.v:52]
-WARNING: [Synth 8-7137] Register port_o_reg in module line_draw_m has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/colin/projects/pkgpu/hdl/dsn/line_draw.v:52]
-WARNING: [Synth 8-6014] Unused sequential element color_reg was removed.  [/home/colin/projects/pkgpu/hdl/dsn/top.v:119]
-WARNING: [Synth 8-7137] Register swap_reg in module top_m has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/colin/projects/pkgpu/hdl/dsn/top.v:49]
+WARNING: [Synth 8-7137] Register dx_reg in module line_draw_m has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/colin/projects/pkgpu/hdl/dsn/line_draw.v:63]
+WARNING: [Synth 8-7137] Register dy_reg in module line_draw_m has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/colin/projects/pkgpu/hdl/dsn/line_draw.v:64]
+WARNING: [Synth 8-7137] Register port_o_reg in module line_draw_m has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/colin/projects/pkgpu/hdl/dsn/line_draw.v:54]
+WARNING: [Synth 8-7137] Register port_o_reg in module line_draw_m has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/colin/projects/pkgpu/hdl/dsn/line_draw.v:54]
+WARNING: [Synth 8-7137] Register swap_reg in module top_m has both Set and reset with same priority. This may cause simulation mismatches. Consider rewriting code  [/home/colin/projects/pkgpu/hdl/dsn/top.v:66]
+WARNING: [Synth 8-3848] Net depth_wr_clk_o in module/entity top_m does not have driver. [/home/colin/projects/pkgpu/hdl/dsn/top.v:26]
+WARNING: [Synth 8-3848] Net depth_rd_clk_o in module/entity top_m does not have driver. [/home/colin/projects/pkgpu/hdl/dsn/top.v:27]
+WARNING: [Synth 8-3848] Net depth_we_o in module/entity top_m does not have driver. [/home/colin/projects/pkgpu/hdl/dsn/top.v:28]
+WARNING: [Synth 8-3848] Net depth_wr_addr_o in module/entity top_m does not have driver. [/home/colin/projects/pkgpu/hdl/dsn/top.v:29]
+WARNING: [Synth 8-3848] Net depth_rd_addr_o in module/entity top_m does not have driver. [/home/colin/projects/pkgpu/hdl/dsn/top.v:30]
+WARNING: [Synth 8-3848] Net depth_data_o in module/entity top_m does not have driver. [/home/colin/projects/pkgpu/hdl/dsn/top.v:32]
+WARNING: [Synth 8-7129] Port port_i[39] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[38] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[37] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[36] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[35] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[34] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[33] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[32] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[31] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[30] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[29] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[28] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[27] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[26] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[25] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[24] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[23] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[22] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[21] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[20] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[19] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[18] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[17] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[16] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[15] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[14] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[13] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[12] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[11] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[10] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[9] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[8] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[7] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[6] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[5] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[4] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[3] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[2] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[1] in module rasterizer_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port port_i[0] in module rasterizer_m is either unconnected or has no load
 WARNING: [Synth 8-7129] Port port_i[39] in module line_draw_m is either unconnected or has no load
 WARNING: [Synth 8-7129] Port port_i[38] in module line_draw_m is either unconnected or has no load
 WARNING: [Synth 8-7129] Port port_i[37] in module line_draw_m is either unconnected or has no load
@@ -99,51 +156,73 @@ WARNING: [Synth 8-7129] Port port_i[3] in module line_draw_m is either unconnect
 WARNING: [Synth 8-7129] Port port_i[2] in module line_draw_m is either unconnected or has no load
 WARNING: [Synth 8-7129] Port port_i[1] in module line_draw_m is either unconnected or has no load
 WARNING: [Synth 8-7129] Port port_i[0] in module line_draw_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port depth_wr_clk_o in module top_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port depth_rd_clk_o in module top_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port depth_we_o in module top_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port depth_wr_addr_o[16] in module top_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port depth_wr_addr_o[15] in module top_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port depth_wr_addr_o[14] in module top_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port depth_wr_addr_o[13] in module top_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port depth_wr_addr_o[12] in module top_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port depth_wr_addr_o[11] in module top_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port depth_wr_addr_o[10] in module top_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port depth_wr_addr_o[9] in module top_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port depth_wr_addr_o[8] in module top_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port depth_wr_addr_o[7] in module top_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port depth_wr_addr_o[6] in module top_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port depth_wr_addr_o[5] in module top_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port depth_wr_addr_o[4] in module top_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port depth_wr_addr_o[3] in module top_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port depth_wr_addr_o[2] in module top_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port depth_wr_addr_o[1] in module top_m is either unconnected or has no load
+WARNING: [Synth 8-7129] Port depth_wr_addr_o[0] in module top_m is either unconnected or has no load
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2206.930 ; gain = 526.648 ; free physical = 14126 ; free virtual = 62636
+Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2210.625 ; gain = 527.734 ; free physical = 12315 ; free virtual = 63364
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2221.773 ; gain = 541.492 ; free physical = 14126 ; free virtual = 62636
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2228.438 ; gain = 545.547 ; free physical = 12315 ; free virtual = 63360
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2221.773 ; gain = 541.492 ; free physical = 14126 ; free virtual = 62636
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2228.438 ; gain = 545.547 ; free physical = 12315 ; free virtual = 63360
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.02 . Memory (MB): peak = 2221.773 ; gain = 0.000 ; free physical = 14125 ; free virtual = 62636
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2228.438 ; gain = 0.000 ; free physical = 12315 ; free virtual = 63358
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
 Initializing timing engine
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2342.512 ; gain = 0.000 ; free physical = 14124 ; free virtual = 62634
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2351.176 ; gain = 0.000 ; free physical = 12319 ; free virtual = 63368
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00.12 ; elapsed = 00:00:00.04 . Memory (MB): peak = 2342.547 ; gain = 0.000 ; free physical = 14124 ; free virtual = 62634
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.11 ; elapsed = 00:00:00.03 . Memory (MB): peak = 2351.211 ; gain = 0.000 ; free physical = 12318 ; free virtual = 63364
 INFO: [Designutils 20-5008] Incremental synthesis strategy off
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 2342.547 ; gain = 662.266 ; free physical = 14156 ; free virtual = 62667
+Finished Constraint Validation : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2351.211 ; gain = 668.320 ; free physical = 12320 ; free virtual = 63302
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7z020clg400-3
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 2350.516 ; gain = 670.234 ; free physical = 14156 ; free virtual = 62667
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2359.180 ; gain = 676.289 ; free physical = 12320 ; free virtual = 63302
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 2350.516 ; gain = 670.234 ; free physical = 14156 ; free virtual = 62667
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2359.180 ; gain = 676.289 ; free physical = 12320 ; free virtual = 63302
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg[1]' in module 'busint_multi_m'
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg[0]' in module 'busint_multi_m'
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'vga_controller_m'
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'line_draw_m'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'rasterizer_m'
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'top_m'
 ---------------------------------------------------------------------------------------------------
                    State |                     New Encoding |                Previous Encoding 
@@ -163,15 +242,15 @@ INFO: [Synth 8-3354] encoded FSM with state register 'state_reg[0]' using encodi
               STATE_DONE |                               11 |                               11
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'state_reg[1]' using encoding 'sequential' in module 'busint_multi_m'
-INFO: [Synth 8-6159] Found Keep on FSM register 'state_reg' in module 'vga_controller_m', re-encoding will not be performed
 ---------------------------------------------------------------------------------------------------
                    State |                     New Encoding |                Previous Encoding 
 ---------------------------------------------------------------------------------------------------
              STATE_READY |                               00 |                               00
-               STATE_REQ |                               10 |                               10
-               STATE_ACK |                               01 |                               01
+               STATE_REQ |                               01 |                               10
+               STATE_ACK |                               10 |                               01
               STATE_DONE |                               11 |                               11
 ---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'vga_controller_m'
 ---------------------------------------------------------------------------------------------------
                    State |                     New Encoding |                Previous Encoding 
 ---------------------------------------------------------------------------------------------------
@@ -186,6 +265,14 @@ INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 
 ---------------------------------------------------------------------------------------------------
                    State |                     New Encoding |                Previous Encoding 
 ---------------------------------------------------------------------------------------------------
+             STATE_READY |                              001 |                               00
+               STATE_RUN |                              010 |                               01
+              STATE_DONE |                              100 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'one-hot' in module 'rasterizer_m'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
                   iSTATE |                               00 |                               00
                  iSTATE0 |                               01 |                               01
                  iSTATE1 |                               10 |                               10
@@ -193,54 +280,64 @@ INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'top_m'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:15 ; elapsed = 00:00:15 . Memory (MB): peak = 2350.516 ; gain = 670.234 ; free physical = 14160 ; free virtual = 62671
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2359.180 ; gain = 676.289 ; free physical = 12313 ; free virtual = 63282
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
 ---------------------------------------------------------------------------------
 Detailed RTL Component Info : 
 +---Adders : 
-	   2 Input   32 Bit       Adders := 2     
+	   3 Input   32 Bit       Adders := 6     
+	   2 Input   32 Bit       Adders := 5     
 	   2 Input   18 Bit       Adders := 2     
 	   3 Input   16 Bit       Adders := 3     
 	   2 Input   16 Bit       Adders := 9     
 	   2 Input    9 Bit       Adders := 1     
 	   2 Input    8 Bit       Adders := 1     
+	   2 Input    6 Bit       Adders := 1     
 	   2 Input    5 Bit       Adders := 1     
 	   2 Input    1 Bit       Adders := 1     
 +---Registers : 
-	               41 Bit    Registers := 1     
-	               32 Bit    Registers := 2     
+	               41 Bit    Registers := 2     
+	               32 Bit    Registers := 14    
 	               20 Bit    Registers := 1     
 	               16 Bit    Registers := 15    
 	                9 Bit    Registers := 1     
 	                8 Bit    Registers := 1     
-	                6 Bit    Registers := 1     
+	                6 Bit    Registers := 3     
 	                5 Bit    Registers := 1     
-	                4 Bit    Registers := 3     
-	                2 Bit    Registers := 5     
-	                1 Bit    Registers := 11    
+	                4 Bit    Registers := 4     
+	                2 Bit    Registers := 4     
+	                1 Bit    Registers := 14    
++---Multipliers : 
+	              32x32  Multipliers := 2     
 +---Muxes : 
-	   3 Input  123 Bit        Muxes := 2     
+	   3 Input  164 Bit        Muxes := 2     
 	   4 Input   41 Bit        Muxes := 5     
-	   2 Input   41 Bit        Muxes := 5     
+	   2 Input   41 Bit        Muxes := 7     
+	  12 Input   41 Bit        Muxes := 2     
+	   3 Input   41 Bit        Muxes := 1     
 	   6 Input   40 Bit        Muxes := 1     
 	   4 Input   40 Bit        Muxes := 1     
+	   2 Input   32 Bit        Muxes := 13    
+	   3 Input   32 Bit        Muxes := 2     
+	  12 Input   32 Bit        Muxes := 5     
 	   2 Input   17 Bit        Muxes := 1     
-	   2 Input   16 Bit        Muxes := 14    
+	   2 Input   16 Bit        Muxes := 10    
 	   6 Input   16 Bit        Muxes := 3     
 	   2 Input    9 Bit        Muxes := 1     
 	   2 Input    8 Bit        Muxes := 1     
 	   2 Input    5 Bit        Muxes := 1     
-	   2 Input    4 Bit        Muxes := 3     
+	   2 Input    4 Bit        Muxes := 8     
+	   3 Input    4 Bit        Muxes := 1     
 	  16 Input    3 Bit        Muxes := 1     
-	   2 Input    2 Bit        Muxes := 13    
-	   4 Input    2 Bit        Muxes := 5     
-	   3 Input    2 Bit        Muxes := 1     
-	   2 Input    1 Bit        Muxes := 44    
-	   4 Input    1 Bit        Muxes := 18    
-	   3 Input    1 Bit        Muxes := 2     
+	   2 Input    2 Bit        Muxes := 18    
+	   4 Input    2 Bit        Muxes := 4     
+	   2 Input    1 Bit        Muxes := 51    
+	   4 Input    1 Bit        Muxes := 19    
+	   3 Input    1 Bit        Muxes := 15    
 	   6 Input    1 Bit        Muxes := 9     
+	  12 Input    1 Bit        Muxes := 10    
 ---------------------------------------------------------------------------------
 Finished RTL Component Statistics 
 ---------------------------------------------------------------------------------
@@ -260,61 +357,65 @@ WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
 DSP Report: Generating DSP port_o0, operation Mode is: C+A*(B:0x140).
 DSP Report: operator port_o0 is absorbed into DSP port_o0.
 DSP Report: operator port_o1 is absorbed into DSP port_o0.
-WARNING: [Synth 8-7129] Port port_i[39] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[38] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[37] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[36] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[35] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[34] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[33] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[32] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[31] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[30] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[29] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[28] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[27] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[26] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[25] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[24] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[23] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[22] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[21] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[20] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[19] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[18] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[17] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[16] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[15] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[14] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[13] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[12] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[11] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[10] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[9] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[8] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[7] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[6] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[5] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[4] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[3] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[2] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[1] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[0] in module line_draw_m is either unconnected or has no load
-WARNING: [Synth 8-7129] Port port_i[40] in module vga_controller_m is either unconnected or has no load
+DSP Report: Generating DSP port_o0, operation Mode is: C+A*(B:0x140).
+DSP Report: operator port_o0 is absorbed into DSP port_o0.
+DSP Report: operator port_o1 is absorbed into DSP port_o0.
+DSP Report: Generating DSP mul2_o, operation Mode is: A*B.
+DSP Report: operator mul2_o is absorbed into DSP mul2_o.
+DSP Report: operator mul2_o is absorbed into DSP mul2_o.
+DSP Report: Generating DSP mul2_o, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator mul2_o is absorbed into DSP mul2_o.
+DSP Report: operator mul2_o is absorbed into DSP mul2_o.
+DSP Report: Generating DSP mul2_o, operation Mode is: A*B.
+DSP Report: operator mul2_o is absorbed into DSP mul2_o.
+DSP Report: operator mul2_o is absorbed into DSP mul2_o.
+DSP Report: Generating DSP mul2_o, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator mul2_o is absorbed into DSP mul2_o.
+DSP Report: operator mul2_o is absorbed into DSP mul2_o.
+DSP Report: Generating DSP mul1_o, operation Mode is: A*B.
+DSP Report: operator mul1_o is absorbed into DSP mul1_o.
+DSP Report: operator mul1_o is absorbed into DSP mul1_o.
+DSP Report: Generating DSP mul1_o, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator mul1_o is absorbed into DSP mul1_o.
+DSP Report: operator mul1_o is absorbed into DSP mul1_o.
+DSP Report: Generating DSP mul1_o, operation Mode is: A*B.
+DSP Report: operator mul1_o is absorbed into DSP mul1_o.
+DSP Report: operator mul1_o is absorbed into DSP mul1_o.
+DSP Report: Generating DSP mul1_o, operation Mode is: (PCIN>>17)+A*B.
+DSP Report: operator mul1_o is absorbed into DSP mul1_o.
+DSP Report: operator mul1_o is absorbed into DSP mul1_o.
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:20 ; elapsed = 00:00:21 . Memory (MB): peak = 2350.516 ; gain = 670.234 ; free physical = 14177 ; free virtual = 62689
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 2359.180 ; gain = 676.289 ; free physical = 12301 ; free virtual = 63299
 ---------------------------------------------------------------------------------
+ Sort Area is  mul1_o_4 : 0 0 : 3101 5754 : Used 1 time 0
+ Sort Area is  mul1_o_4 : 0 1 : 2653 5754 : Used 1 time 0
+ Sort Area is  mul2_o_a : 0 0 : 3101 5754 : Used 1 time 0
+ Sort Area is  mul2_o_a : 0 1 : 2653 5754 : Used 1 time 0
+ Sort Area is  mul1_o_7 : 0 0 : 2634 5119 : Used 1 time 0
+ Sort Area is  mul1_o_7 : 0 1 : 2485 5119 : Used 1 time 0
+ Sort Area is  mul2_o_b : 0 0 : 2634 5119 : Used 1 time 0
+ Sort Area is  mul2_o_b : 0 1 : 2485 5119 : Used 1 time 0
+ Sort Area is  port_o0_2 : 0 0 : 231 231 : Used 1 time 0
  Sort Area is  port_o0_0 : 0 0 : 207 207 : Used 1 time 0
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
 ---------------------------------------------------------------------------------
 
 DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
-+------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
-|Module Name | DSP Mapping   | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
-+------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
-|line_draw_m | C+A*(B:0x140) | 16     | 9      | 16     | -      | 20     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
-+------------+---------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
++-------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name  | DSP Mapping    | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++-------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|line_draw_m  | C+A*(B:0x140)  | 16     | 9      | 16     | -      | 20     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|rasterizer_m | C+A*(B:0x140)  | 20     | 9      | 20     | -      | 20     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|rasterizer_m | A*B            | 18     | 15     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|rasterizer_m | (PCIN>>17)+A*B | 15     | 15     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|rasterizer_m | A*B            | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|rasterizer_m | (PCIN>>17)+A*B | 18     | 15     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|rasterizer_m | A*B            | 18     | 15     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|rasterizer_m | (PCIN>>17)+A*B | 15     | 15     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|rasterizer_m | A*B            | 18     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|rasterizer_m | (PCIN>>17)+A*B | 18     | 15     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++-------------+----------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
 
 Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
 ---------------------------------------------------------------------------------
@@ -324,19 +425,19 @@ Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:28 ; elapsed = 00:00:28 . Memory (MB): peak = 2436.516 ; gain = 756.234 ; free physical = 14041 ; free virtual = 62552
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:17 ; elapsed = 00:00:17 . Memory (MB): peak = 2448.180 ; gain = 765.289 ; free physical = 12186 ; free virtual = 63190
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:28 ; elapsed = 00:00:28 . Memory (MB): peak = 2437.516 ; gain = 757.234 ; free physical = 14041 ; free virtual = 62552
+Finished Timing Optimization : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 2449.180 ; gain = 766.289 ; free physical = 12186 ; free virtual = 63190
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:28 ; elapsed = 00:00:29 . Memory (MB): peak = 2466.562 ; gain = 786.281 ; free physical = 14010 ; free virtual = 62521
+Finished Technology Mapping : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 2476.219 ; gain = 793.328 ; free physical = 12157 ; free virtual = 63161
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -354,48 +455,55 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:32 ; elapsed = 00:00:32 . Memory (MB): peak = 2621.375 ; gain = 941.094 ; free physical = 13867 ; free virtual = 62378
+Finished IO Insertion : Time (s): cpu = 00:00:20 ; elapsed = 00:00:20 . Memory (MB): peak = 2636.031 ; gain = 953.141 ; free physical = 12031 ; free virtual = 63046
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:32 ; elapsed = 00:00:32 . Memory (MB): peak = 2621.375 ; gain = 941.094 ; free physical = 13867 ; free virtual = 62378
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:20 ; elapsed = 00:00:20 . Memory (MB): peak = 2636.031 ; gain = 953.141 ; free physical = 12031 ; free virtual = 63046
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:32 ; elapsed = 00:00:32 . Memory (MB): peak = 2621.375 ; gain = 941.094 ; free physical = 13867 ; free virtual = 62378
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:20 ; elapsed = 00:00:20 . Memory (MB): peak = 2636.031 ; gain = 953.141 ; free physical = 12031 ; free virtual = 63046
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:32 ; elapsed = 00:00:32 . Memory (MB): peak = 2621.375 ; gain = 941.094 ; free physical = 13867 ; free virtual = 62378
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:20 ; elapsed = 00:00:20 . Memory (MB): peak = 2636.031 ; gain = 953.141 ; free physical = 12031 ; free virtual = 63046
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:32 ; elapsed = 00:00:32 . Memory (MB): peak = 2621.375 ; gain = 941.094 ; free physical = 13866 ; free virtual = 62378
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:20 ; elapsed = 00:00:20 . Memory (MB): peak = 2636.031 ; gain = 953.141 ; free physical = 12031 ; free virtual = 63046
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:32 ; elapsed = 00:00:32 . Memory (MB): peak = 2621.375 ; gain = 941.094 ; free physical = 13866 ; free virtual = 62378
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:20 ; elapsed = 00:00:20 . Memory (MB): peak = 2636.031 ; gain = 953.141 ; free physical = 12031 ; free virtual = 63046
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
 ---------------------------------------------------------------------------------
 
 DSP Final Report (the ' indicates corresponding REG is set)
-+------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
-|Module Name | DSP Mapping | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
-+------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
-|line_draw_m | C+A*B       | 16     | 9      | 16     | -      | 20     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
-+------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
++-------------+--------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name  | DSP Mapping  | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++-------------+--------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|line_draw_m  | C+A*B        | 16     | 9      | 16     | -      | 20     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|rasterizer_m | (C+A*B)'     | 20     | 9      | 20     | -      | 20     | 0    | 0    | 0    | -    | -     | 0    | 1    | 
+|rasterizer_m | A*B          | 17     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|rasterizer_m | A*B          | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|rasterizer_m | PCIN>>17+A*B | 17     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|rasterizer_m | A*B          | 17     | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|rasterizer_m | A*B          | 17     | 17     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|rasterizer_m | PCIN>>17+A*B | 0      | 18     | -      | -      | 48     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++-------------+--------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
 
 
 Report BlackBoxes: 
@@ -408,43 +516,43 @@ Report Cell Usage:
 +------+--------+------+
 |      |Cell    |Count |
 +------+--------+------+
-|1     |CARRY4  |    93|
-|2     |DSP48E1 |     1|
-|3     |LUT1    |    66|
-|4     |LUT2    |   243|
-|5     |LUT3    |    85|
-|6     |LUT4    |   165|
-|7     |LUT5    |   137|
-|8     |LUT6    |   156|
-|9     |FDCE    |   310|
-|10    |FDPE    |    23|
-|11    |FDRE    |    53|
+|1     |CARRY4  |   164|
+|2     |DSP48E1 |     8|
+|5     |LUT1    |   117|
+|6     |LUT2    |   405|
+|7     |LUT3    |   242|
+|8     |LUT4    |   200|
+|9     |LUT5    |    67|
+|10    |LUT6    |   195|
+|11    |FDCE    |   593|
+|12    |FDPE    |    20|
+|13    |FDRE    |    21|
 +------+--------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:32 ; elapsed = 00:00:32 . Memory (MB): peak = 2621.375 ; gain = 941.094 ; free physical = 13866 ; free virtual = 62378
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:20 ; elapsed = 00:00:20 . Memory (MB): peak = 2636.031 ; gain = 953.141 ; free physical = 12031 ; free virtual = 63046
 ---------------------------------------------------------------------------------
-Synthesis finished with 0 errors, 0 critical warnings and 42 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:30 ; elapsed = 00:00:30 . Memory (MB): peak = 2621.375 ; gain = 820.320 ; free physical = 13866 ; free virtual = 62378
-Synthesis Optimization Complete : Time (s): cpu = 00:00:32 ; elapsed = 00:00:32 . Memory (MB): peak = 2621.383 ; gain = 941.094 ; free physical = 13866 ; free virtual = 62378
+Synthesis finished with 0 errors, 0 critical warnings and 183 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:18 ; elapsed = 00:00:19 . Memory (MB): peak = 2636.031 ; gain = 830.367 ; free physical = 12031 ; free virtual = 63046
+Synthesis Optimization Complete : Time (s): cpu = 00:00:20 ; elapsed = 00:00:20 . Memory (MB): peak = 2636.039 ; gain = 953.141 ; free physical = 12031 ; free virtual = 63046
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:04 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2621.383 ; gain = 0.000 ; free physical = 14026 ; free virtual = 62538
-INFO: [Netlist 29-17] Analyzing 94 Unisim elements for replacement
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2636.039 ; gain = 0.000 ; free physical = 12189 ; free virtual = 63204
+INFO: [Netlist 29-17] Analyzing 172 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2677.402 ; gain = 0.000 ; free physical = 14025 ; free virtual = 62536
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2692.059 ; gain = 0.000 ; free physical = 12195 ; free virtual = 63170
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Synth Design complete | Checksum: 1f0e7675
+Synth Design complete | Checksum: 6d04c09c
 INFO: [Common 17-83] Releasing license: Synthesis
-41 Infos, 88 Warnings, 0 Critical Warnings and 0 Errors encountered.
+48 Infos, 118 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:43 ; elapsed = 00:00:40 . Memory (MB): peak = 2677.438 ; gain = 1093.867 ; free physical = 14025 ; free virtual = 62536
-INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 1916.611; main = 1782.305; forked = 267.320
-INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3472.641; main = 2677.406; forked = 956.074
-INFO: [Coretcl 2-1174] Renamed 4 cell refs.
-Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2701.414 ; gain = 0.000 ; free physical = 14025 ; free virtual = 62536
+synth_design: Time (s): cpu = 00:00:26 ; elapsed = 00:00:25 . Memory (MB): peak = 2692.094 ; gain = 1141.094 ; free physical = 12194 ; free virtual = 63176
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2001.353; main = 1792.698; forked = 267.203
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3519.691; main = 2692.062; forked = 956.066
+INFO: [Coretcl 2-1174] Renamed 5 cell refs.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2716.070 ; gain = 0.000 ; free physical = 12194 ; free virtual = 63180
 INFO: [Common 17-1381] The checkpoint '/home/colin/projects/pkgpu/vivado_proj/vivado_proj.runs/block_design_top_m_0_0_synth_1/block_design_top_m_0_0.dcp' has been generated.
 INFO: [Vivado 12-24828] Executing command : report_utilization -file block_design_top_m_0_0_utilization_synth.rpt -pb block_design_top_m_0_0_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Sat Jul 26 03:48:50 2025...
+INFO: [Common 17-206] Exiting Vivado at Sat Aug  2 00:13:02 2025...

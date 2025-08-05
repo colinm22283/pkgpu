@@ -56,9 +56,12 @@ if {$::dispatch::connected} {
 }
 
 OPTRACE "synth_1" START { ROLLUP_AUTO }
+set_param checkpoint.writeSynthRtdsInDcp 1
 set_param chipscope.maxJobs 4
 set_param general.usePosixSpawnForFork 1
 set_param xicom.use_bs_reader 1
+set_param synth.incrementalSynthesisCache ./.Xil/Vivado-696672-colin-pc-gentoo/incrSyn
+set_msg_config -id {Common 17-41} -limit 10000000
 set_msg_config -id {HDL-1065} -limit 10000
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7z020clg400-3
@@ -81,6 +84,8 @@ read_verilog -library xil_defaultlib /home/colin/projects/pkgpu/vivado_proj/viva
 add_files /home/colin/projects/pkgpu/vivado_proj/vivado_proj.srcs/sources_1/bd/block_design/block_design.bd
 set_property used_in_implementation false [get_files -all /home/colin/projects/pkgpu/vivado_proj/vivado_proj.gen/sources_1/bd/block_design/ip/block_design_blk_mem_gen_0_0/block_design_blk_mem_gen_0_0_ooc.xdc]
 set_property used_in_implementation false [get_files -all /home/colin/projects/pkgpu/vivado_proj/vivado_proj.gen/sources_1/bd/block_design/ip/block_design_processing_system7_0_1/block_design_processing_system7_0_1.xdc]
+set_property used_in_implementation false [get_files -all /home/colin/projects/pkgpu/vivado_proj/vivado_proj.gen/sources_1/bd/block_design/ip/block_design_blk_mem_gen_1_0/block_design_blk_mem_gen_1_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/colin/projects/pkgpu/vivado_proj/vivado_proj.gen/sources_1/bd/block_design/ip/block_design_div_gen_0_0/block_design_div_gen_0_0_ooc.xdc]
 set_property used_in_implementation false [get_files -all /home/colin/projects/pkgpu/vivado_proj/vivado_proj.gen/sources_1/bd/block_design/block_design_ooc.xdc]
 
 OPTRACE "Adding files" END { }

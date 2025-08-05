@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="impl_1" LaunchPart="xc7z020clg400-3" LaunchTime="1753519792">
+<GenRun Id="impl_1" LaunchPart="xc7z020clg400-3" LaunchTime="1754111586">
   <File Type="POSTROUTE-PHYSOPT-RQS-RPT" Name="postroute_physopt_report_qor_suggestions_0.rpt"/>
   <File Type="ROUTE-RQS-RPT" Name="route_report_qor_suggestions_0.rpt"/>
   <File Type="POSTROUTE-PHYSOPT-RQS" Name="block_design_wrapper_postroute_physopted.rqs"/>
@@ -148,6 +148,13 @@
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
+    <File Path="$PPRDIR/../hdl/dsn/rasterizer.v">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
     <File Path="$PPRDIR/../hdl/dsn/vga_controller.v">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
@@ -171,6 +178,14 @@
     </File>
     <File Path="$PGENDIR/sources_1/bd/block_design/hdl/block_design_wrapper.v">
       <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PPRDIR/../hdl/dsn/bram.v">
+      <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
@@ -257,7 +272,7 @@
     <Step Id="post_route_phys_opt_design"/>
     <Step Id="write_bitstream"/>
   </Strategy>
-  <BlockFileSet Type="BlockSrcs" Name="block_design_processing_system7_0_1"/>
   <BlockFileSet Type="BlockSrcs" Name="block_design_top_m_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="block_design_blk_mem_gen_0_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="block_design_blk_mem_gen_1_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="block_design_processing_system7_0_1"/>
 </GenRun>

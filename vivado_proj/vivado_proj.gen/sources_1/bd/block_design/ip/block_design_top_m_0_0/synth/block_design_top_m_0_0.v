@@ -64,13 +64,25 @@ module block_design_top_m_0_0 (
   vga_red_o,
   vga_green_o,
   vga_blue_o,
-  bram_wr_clk_o,
-  bram_rd_clk_o,
-  bram_we_o,
-  bram_wr_addr_o,
-  bram_rd_addr_o,
-  bram_data_i,
-  bram_data_o
+  frame_wr_clk_o,
+  frame_rd_clk_o,
+  frame_we_o,
+  frame_wr_addr_o,
+  frame_rd_addr_o,
+  frame_data_i,
+  frame_data_o,
+  depth_wr_clk_o,
+  depth_rd_clk_o,
+  depth_we_o,
+  depth_wr_addr_o,
+  depth_rd_addr_o,
+  depth_data_i,
+  depth_data_o,
+  div1_a_o,
+  div1_b_o,
+  div1_valid_o,
+  div1_o_i,
+  div1_valid_i
 );
 
 input wire clk_i;
@@ -81,13 +93,25 @@ output wire vga_vs_o;
 output wire [3 : 0] vga_red_o;
 output wire [3 : 0] vga_green_o;
 output wire [3 : 0] vga_blue_o;
-output wire bram_wr_clk_o;
-output wire bram_rd_clk_o;
-output wire bram_we_o;
-output wire [17 : 0] bram_wr_addr_o;
-output wire [17 : 0] bram_rd_addr_o;
-input wire [5 : 0] bram_data_i;
-output wire [5 : 0] bram_data_o;
+output wire frame_wr_clk_o;
+output wire frame_rd_clk_o;
+output wire frame_we_o;
+output wire [17 : 0] frame_wr_addr_o;
+output wire [17 : 0] frame_rd_addr_o;
+input wire [5 : 0] frame_data_i;
+output wire [5 : 0] frame_data_o;
+output wire depth_wr_clk_o;
+output wire depth_rd_clk_o;
+output wire depth_we_o;
+output wire [16 : 0] depth_wr_addr_o;
+output wire [16 : 0] depth_rd_addr_o;
+input wire [31 : 0] depth_data_i;
+output wire [31 : 0] depth_data_o;
+output wire [31 : 0] div1_a_o;
+output wire [31 : 0] div1_b_o;
+output wire div1_valid_o;
+input wire [31 : 0] div1_o_i;
+input wire div1_valid_i;
 
   top_m inst (
     .clk_i(clk_i),
@@ -98,12 +122,24 @@ output wire [5 : 0] bram_data_o;
     .vga_red_o(vga_red_o),
     .vga_green_o(vga_green_o),
     .vga_blue_o(vga_blue_o),
-    .bram_wr_clk_o(bram_wr_clk_o),
-    .bram_rd_clk_o(bram_rd_clk_o),
-    .bram_we_o(bram_we_o),
-    .bram_wr_addr_o(bram_wr_addr_o),
-    .bram_rd_addr_o(bram_rd_addr_o),
-    .bram_data_i(bram_data_i),
-    .bram_data_o(bram_data_o)
+    .frame_wr_clk_o(frame_wr_clk_o),
+    .frame_rd_clk_o(frame_rd_clk_o),
+    .frame_we_o(frame_we_o),
+    .frame_wr_addr_o(frame_wr_addr_o),
+    .frame_rd_addr_o(frame_rd_addr_o),
+    .frame_data_i(frame_data_i),
+    .frame_data_o(frame_data_o),
+    .depth_wr_clk_o(depth_wr_clk_o),
+    .depth_rd_clk_o(depth_rd_clk_o),
+    .depth_we_o(depth_we_o),
+    .depth_wr_addr_o(depth_wr_addr_o),
+    .depth_rd_addr_o(depth_rd_addr_o),
+    .depth_data_i(depth_data_i),
+    .depth_data_o(depth_data_o),
+    .div1_a_o(div1_a_o),
+    .div1_b_o(div1_b_o),
+    .div1_valid_o(div1_valid_o),
+    .div1_o_i(div1_o_i),
+    .div1_valid_i(div1_valid_i)
   );
 endmodule
