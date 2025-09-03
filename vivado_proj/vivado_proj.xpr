@@ -65,12 +65,12 @@
     <Option Name="WTVcsLaunchSim" Val="0"/>
     <Option Name="WTRivieraLaunchSim" Val="0"/>
     <Option Name="WTActivehdlLaunchSim" Val="0"/>
-    <Option Name="WTXSimExportSim" Val="117"/>
-    <Option Name="WTModelSimExportSim" Val="117"/>
-    <Option Name="WTQuestaExportSim" Val="117"/>
+    <Option Name="WTXSimExportSim" Val="125"/>
+    <Option Name="WTModelSimExportSim" Val="125"/>
+    <Option Name="WTQuestaExportSim" Val="125"/>
     <Option Name="WTIesExportSim" Val="0"/>
-    <Option Name="WTVcsExportSim" Val="117"/>
-    <Option Name="WTRivieraExportSim" Val="117"/>
+    <Option Name="WTVcsExportSim" Val="125"/>
+    <Option Name="WTRivieraExportSim" Val="125"/>
     <Option Name="WTActivehdlExportSim" Val="0"/>
     <Option Name="GenerateIPUpgradeLog" Val="TRUE"/>
     <Option Name="XSimRadix" Val="hex"/>
@@ -125,6 +125,13 @@
         </FileInfo>
       </File>
       <File Path="$PPRDIR/../hdl/dsn/rasterizer.v">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PPRDIR/../hdl/dsn/texmem.v">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>

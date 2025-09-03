@@ -26,22 +26,22 @@ module ram_m #(
     assign _datao = datao;
 
     busterm_m #(ADDRESS, SIZE) terminator(
-	.port_i(port_i),
-	.port_o(port_o),
+        .port_i(port_i),
+        .port_o(port_o),
 
-	.req_o(req),
-	.ack_i(ack),
-	.size_o(size),
-	.rw_o(rw),
-	.addr_o(addr),
-	.data_o(_datai),
-	
-	.req_i(1'b0),
-	.ack_o(),
-	.size_i(2'b0),
-	.rw_i(1'b0),
-	.addr_i(`BUS_ADDR_SIZE'b0),
-	.data_i(_datao)
+        .req_o(req),
+        .ack_i(ack),
+        .size_o(size),
+        .rw_o(rw),
+        .addr_o(addr),
+        .data_o(_datai),
+        
+        .req_i(1'b0),
+        .ack_o(),
+        .size_i(2'b0),
+        .rw_i(1'b0),
+        .addr_i(`BUS_ADDR_SIZE'b0),
+        .data_i(_datao)
     );
 
     reg [7:0] mem [SIZE - 1:0];

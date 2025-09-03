@@ -1,8 +1,9 @@
 `include "defs.v"
 `include "bus/defs.v"
 
-module rasterizer_m#(
+module rasterizer_m #(
     parameter FRAME_ADDR = 0,
+    parameter TEXTURE_ADDR = 20'h30000,
     parameter WIDTH  = 320,
     parameter HEIGHT = 240,
     parameter DECIMAL_BITS = 12
@@ -13,12 +14,22 @@ module rasterizer_m#(
     input  wire req_i,
     output reg  ack_o,
 
+    input  wire [31:0] tw,
+    input  wire [31:0] th,
+
     input  wire [31:0] p1x,
     input  wire [31:0] p1y,
     input  wire [31:0] p2x,
     input  wire [31:0] p2y,
     input  wire [31:0] p3x,
     input  wire [31:0] p3y,
+
+    input  wire [31:0] t1x,
+    input  wire [31:0] t1y,
+    input  wire [31:0] t2x,
+    input  wire [31:0] t2y,
+    input  wire [31:0] t3x,
+    input  wire [31:0] t3y,
 
     input  wire [5:0]  color_i,
 
@@ -50,6 +61,9 @@ module rasterizer_m#(
     localparam SUBSTATE_WAIT1       = 4'b1000;
     localparam SUBSTATE_WAIT2       = 4'b1001;
     localparam SUBSTATE_EVAL        = 4'b1010;
+
+    localparam SUBSTATE_READ_TEX      = 4'b1011;
+    localparam SUBSTATE_READ_TEX_WAIT = 4'b1100;
 
     reg [3:0] substate;
 
@@ -100,6 +114,8 @@ module rasterizer_m#(
     reg signed [31:0] v;
     reg signed [31:0] c;
 
+    reg [11:0] tex_color;
+
     always @(posedge clk_i, negedge nrst_i) begin
         if (!nrst_i) begin
             state <= STATE_READY;
@@ -127,6 +143,8 @@ module rasterizer_m#(
             u <= 0;
             v <= 0;
             c <= 0;
+
+            tex_color <= 0;
         end
         else if (clk_i) begin
             case (state)
@@ -172,6 +190,35 @@ module rasterizer_m#(
                             mul2_b <= p1y - p3y;
                         end
 
+                        SUBSTATE_READ_TEX: begin : READ_TEX_BLOCK
+                            reg [31:0] tx, ty;
+
+                            tx = (u * t1x + v * t2x + c * t3x) >> DECIMAL_BITS;
+                            ty = (u * t1y + v * t2y + c * t3y) >> DECIMAL_BITS;
+
+                            if (tx >= tw) tx = tw - 1;
+                            if (ty >= th) ty = th - 1;
+
+                            if (port_i[`BUS_ACK]) begin
+                                substate <= SUBSTATE_READ_TEX_WAIT;
+                            end
+
+                            port_o[`BUS_REQ]  <= 1;
+                            port_o[`BUS_RW]   <= 0;
+                            port_o[`BUS_SIZE] <= 1;
+                            port_o[`BUS_ADDR] <= TEXTURE_ADDR + ty * tw + tx;
+                        end
+
+                        SUBSTATE_READ_TEX_WAIT: begin
+                            if (!port_i[`BUS_ACK]) begin
+                                substate <= SUBSTATE_WRITE;
+
+                                tex_color <= port_i[`BUS_DATA];
+
+                                port_o[`BUS_REQ] <= 0;
+                            end
+                        end
+
                         SUBSTATE_WRITE: begin
                             if (port_i[`BUS_ACK]) begin
                                 substate <= SUBSTATE_WRITE_WAIT;
@@ -181,7 +228,7 @@ module rasterizer_m#(
                             port_o[`BUS_RW]   <= 1;
                             port_o[`BUS_SIZE] <= 1;
                             port_o[`BUS_ADDR] <= FRAME_ADDR + cury * WIDTH + curx;
-                            port_o[`BUS_DATA] <= color_i;
+                            port_o[`BUS_DATA] <= tex_color;
                         end
                         
                         SUBSTATE_WRITE_WAIT: begin
@@ -256,7 +303,7 @@ module rasterizer_m#(
                                 v >= 0 &&
                                 c >= 0
                             ) begin
-                                substate <= SUBSTATE_WRITE;
+                                substate <= SUBSTATE_READ_TEX;
                             end
                             else begin
                                 substate <= SUBSTATE_DONE;

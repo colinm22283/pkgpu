@@ -48,13 +48,15 @@ module top_m(
     wire [`BUS_PORT] portdo;
     wire [`BUS_PORT] portei;
     wire [`BUS_PORT] porteo;
+    wire [`BUS_PORT] portfi;
+    wire [`BUS_PORT] portfo;
 
-    busint_multi_m #(4, 2) interconnect(
+    busint_multi_m #(5, 2) interconnect(
         .clk_i(clk_i),
         .nrst_i(nrst_i),
 
-        .ports_i({ portei, portci, portbi, portai }),
-        .ports_o({ porteo, portco, portbo, portao })
+        .ports_i({ portfi, portei, portci, portbi, portai }),
+        .ports_o({ portfo, porteo, portco, portbo, portao })
     );
 
     reg swap;
@@ -146,12 +148,24 @@ module top_m(
         .req_i(rast_req),
         .ack_o(rast_ack),
 
+        .tw(8),
+        .th(8),
+
         .p1x(a_x),
         .p1y(a_y),
         .p2x(b_x),
         .p2y(b_y),
         .p3x(c_x),
         .p3y(c_y),
+
+        .t1x(0),
+        .t1y(0),
+
+        .t2x(8),
+        .t2y(0),
+
+        .t3x(0),
+        .t3y(8),
 
         .color_i(rast_color),
 
@@ -163,6 +177,14 @@ module top_m(
         .div1_valid_o(div1_valid_o),
         .div1_o_i(div1_o_i),
         .div1_valid_i(div1_valid_i)
+    );
+
+    texmem_m texmem(
+        .clk_i(clk_i),
+        .nrst_i(nrst_i),
+
+        .port_i(portfo),
+        .port_o(portfi)
     );
 
     reg [1:0] state;

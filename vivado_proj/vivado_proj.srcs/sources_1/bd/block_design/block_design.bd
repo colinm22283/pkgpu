@@ -393,21 +393,7 @@
             "right": "0"
           },
           "div1_valid_o": {
-            "direction": "O",
-            "parameters": {
-              "FREQ_HZ": {
-                "value": "100000000",
-                "value_src": "user_prop"
-              },
-              "PHASE": {
-                "value": "0.0",
-                "value_src": "default_prop"
-              },
-              "CLK_DOMAIN": {
-                "value": "block_design_processing_system7_0_1_FCLK_CLK0",
-                "value_src": "default_prop"
-              }
-            }
+            "direction": "O"
           },
           "div1_o_i": {
             "direction": "I",
