@@ -2,7 +2,7 @@
 -- Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
--- Date        : Thu Jul 24 02:38:16 2025
+-- Date        : Thu Sep  4 09:50:18 2025
 -- Host        : colin-pc-gentoo running 64-bit Gentoo Linux
 -- Command     : write_vhdl -force -mode synth_stub
 --               /home/colin/projects/pkgpu/vivado_proj/vivado_proj.gen/sources_1/bd/block_design/ip/block_design_processing_system7_0_1/block_design_processing_system7_0_1_stub.vhdl

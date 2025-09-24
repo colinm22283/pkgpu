@@ -7,8 +7,8 @@ module ram_m #(
     input wire clk_i,
     input wire nrst_i,
 
-    input  wire [`BUS_PORT] port_i,
-    output wire [`BUS_PORT] port_o
+    input  wire [`BUS_SIPORT] sport_i,
+    output wire [`BUS_SOPORT] sport_o
 );
 
     wire        req;
@@ -25,23 +25,19 @@ module ram_m #(
     assign datai  = _datai;
     assign _datao = datao;
 
-    busterm_m #(ADDRESS, SIZE) terminator(
-        .port_i(port_i),
-        .port_o(port_o),
+    busslave_m #(ADDRESS, SIZE) slave(
+        .sport_i(sport_i),
+        .sport_o(sport_o),
 
         .req_o(req),
         .ack_i(ack),
+
         .size_o(size),
         .rw_o(rw),
+
         .addr_o(addr),
-        .data_o(_datai),
-        
-        .req_i(1'b0),
-        .ack_o(),
-        .size_i(2'b0),
-        .rw_i(1'b0),
-        .addr_i(`BUS_ADDR_SIZE'b0),
-        .data_i(_datao)
+        .data_i(_datao),
+        .data_o(_datai)
     );
 
     reg [7:0] mem [SIZE - 1:0];

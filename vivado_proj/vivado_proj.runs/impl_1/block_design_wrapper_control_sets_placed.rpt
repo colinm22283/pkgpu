@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-| Date         : Wed Sep  3 00:39:49 2025
+| Date         : Thu Sep  4 09:52:10 2025
 | Host         : colin-pc-gentoo running 64-bit Gentoo Linux
 | Command      : report_control_sets -verbose -file block_design_wrapper_control_sets_placed.rpt
 | Design       : block_design_wrapper
@@ -73,24 +73,24 @@ Table of Contents
 +-----------------------------------------------------+---------------------------------------------------------------------+-------------------------------------------------+------------------+----------------+--------------+
 |                     Clock Signal                    |                            Enable Signal                            |                 Set/Reset Signal                | Slice Load Count | Bel Load Count | Bels / Slice |
 +-----------------------------------------------------+---------------------------------------------------------------------+-------------------------------------------------+------------------+----------------+--------------+
-|  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/interconnect/FSM_onehot_state_reg[3][0] | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |                1 |              4 |         4.00 |
 |  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/rasterizer/substate[3]_i_1_n_0          | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |                3 |              4 |         1.33 |
+|  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/interconnect/FSM_onehot_state_reg[3][0] | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |                1 |              4 |         4.00 |
 |  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/interconnect/E[0]                       | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |                5 |              6 |         1.20 |
-|  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/rasterizer/port_o[27]_i_1_n_0           | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |                5 |              7 |         1.40 |
 |  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/rasterizer/tex_color                    | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |                5 |              7 |         1.40 |
+|  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/rasterizer/port_o[27]_i_1_n_0           | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |                5 |              7 |         1.40 |
 |  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/vga/vpos[7]_i_1_n_0                     | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |                3 |              8 |         2.67 |
 |  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/vga/p_0_in                              | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |                3 |              9 |         3.00 |
-|  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/line/curx[15]_i_1_n_0                   | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |                6 |             16 |         2.67 |
 |  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/line/cury[15]_i_1_n_0                   | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |                3 |             16 |         5.33 |
+|  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/line/curx[15]_i_1_n_0                   | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |                6 |             16 |         2.67 |
 |  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/vga/sel                                 | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |                5 |             17 |         3.40 |
 |  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/portai[37]_i_1_n_0                      | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |                8 |             21 |         2.62 |
-|  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/processing_system7_0/inst/FCLK_RESET0_N              |                                                 |                8 |             21 |         2.62 |
 |  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/rasterizer/port_o[37]_i_1_n_0           | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |                7 |             21 |         3.00 |
-|  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/addr                                    | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |                7 |             32 |         4.57 |
-|  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/timer                                   | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |               12 |             32 |         2.67 |
-|  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/rasterizer/denom                        | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |                8 |             32 |         4.00 |
-|  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/rasterizer/cury[31]_i_1_n_0             | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |                7 |             32 |         4.57 |
+|  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/processing_system7_0/inst/FCLK_RESET0_N              |                                                 |                8 |             21 |         2.62 |
 |  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/rasterizer/curx[31]_i_1_n_0             | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |                9 |             32 |         3.56 |
+|  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/timer                                   | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |               12 |             32 |         2.67 |
+|  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/addr                                    | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |                7 |             32 |         4.57 |
+|  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/rasterizer/cury[31]_i_1_n_0             | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |                7 |             32 |         4.57 |
+|  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/rasterizer/denom                        | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |                8 |             32 |         4.00 |
 |  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/rasterizer/c                            | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |               14 |             33 |         2.36 |
 |  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/rasterizer/v                            | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |               20 |             47 |         2.35 |
 |  block_design_i/processing_system7_0/inst/FCLK_CLK0 | block_design_i/top_m_0/inst/rasterizer/div1_a                       | block_design_i/top_m_0/inst/rasterizer/nrst_i_0 |               10 |             52 |         5.20 |

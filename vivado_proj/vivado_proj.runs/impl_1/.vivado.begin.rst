@@ -1,55 +1,10 @@
 <?xml version="1.0"?>
 <ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="colin" Host="colin-pc-gentoo" Pid="1305723" HostCore="16" HostMemory="32561548">
+    <Process Command="vivado" Owner="colin" Host="colin-pc-gentoo" Pid="2064211" HostCore="16" HostMemory="32561548">
     </Process>
 </ProcessHandle>
 <?xml version="1.0"?>
 <ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="colin" Host="colin-pc-gentoo" Pid="1357659" HostCore="16" HostMemory="32561548">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="colin" Host="colin-pc-gentoo" Pid="1414307" HostCore="16" HostMemory="32561548">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="colin" Host="colin-pc-gentoo" Pid="1461400" HostCore="16" HostMemory="32561548">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="colin" Host="colin-pc-gentoo" Pid="1506560" HostCore="16" HostMemory="32561548">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="colin" Host="colin-pc-gentoo" Pid="1552285" HostCore="16" HostMemory="32561548">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="colin" Host="colin-pc-gentoo" Pid="1598882" HostCore="16" HostMemory="32561548">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="colin" Host="colin-pc-gentoo" Pid="1649581" HostCore="16" HostMemory="32561548">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="colin" Host="colin-pc-gentoo" Pid="1704185" HostCore="16" HostMemory="32561548">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="colin" Host="colin-pc-gentoo" Pid="1759775" HostCore="16" HostMemory="32561548">
-    </Process>
-</ProcessHandle>
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="colin" Host="colin-pc-gentoo" Pid="1814513" HostCore="16" HostMemory="32561548">
+    <Process Command="vivado" Owner="colin" Host="colin-pc-gentoo" Pid="2118650" HostCore="16" HostMemory="32561548">
     </Process>
 </ProcessHandle>

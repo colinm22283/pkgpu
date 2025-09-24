@@ -3,8 +3,8 @@
 # SW Build 6140274 on Wed May 21 22:58:25 MDT 2025
 # IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
 # SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
-# Start of session at: Wed Sep  3 00:37:31 2025
-# Process ID         : 1813862
+# Start of session at: Thu Sep  4 09:49:53 2025
+# Process ID         : 2117883
 # Current directory  : /home/colin/projects/pkgpu/vivado_proj/vivado_proj.runs/block_design_top_m_0_0_synth_1
 # Command line       : vivado -log block_design_top_m_0_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source block_design_top_m_0_0.tcl
 # Log file           : /home/colin/projects/pkgpu/vivado_proj/vivado_proj.runs/block_design_top_m_0_0_synth_1/block_design_top_m_0_0.vds
@@ -13,12 +13,12 @@
 # Platform           : Gentoo
 # Operating System   : Gentoo Linux
 # Processor Detail   : 12th Gen Intel(R) Core(TM) i7-1260P
-# CPU Frequency      : 1994.912 MHz
+# CPU Frequency      : 1558.187 MHz
 # CPU Physical cores : 12
 # CPU Logical cores  : 16
 # Host memory        : 33343 MB
 # Swap memory        : 42949 MB
 # Total Virtual      : 76292 MB
-# Available Virtual  : 62484 MB
+# Available Virtual  : 64209 MB
 #-----------------------------------------------------------
 source block_design_top_m_0_0.tcl -notrace

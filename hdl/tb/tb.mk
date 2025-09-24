@@ -7,17 +7,13 @@ IVFLAGS+=-I $(SRC_DIR)
 IVFLAGS+=-s $(TOP_LEVEL)
 
 HDL_FILES+=bus/defs.v
-HDL_FILES+=defs.v
 
-HDL_FILES+=bus/busint_multi.v
-HDL_FILES+=bus/busterm.v
+HDL_FILES+=bus/busarb.v
+HDL_FILES+=bus/busslave.v
 
 HDL_FILES+=bus/ram.v
-HDL_FILES+=bus/dma.v
 
-HDL_FILES+=line_draw.v
-HDL_FILES+=rasterizer.v
-HDL_FILES+=texmem.v
+HDL_FILES+=spi_mem.v
 
 HDL_FILES_FULL=$(foreach h, $(HDL_FILES), $(SRC_DIR)/$h)
 

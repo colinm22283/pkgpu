@@ -2,7 +2,7 @@
 // Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-// Date        : Wed Sep  3 00:38:10 2025
+// Date        : Thu Sep  4 09:50:32 2025
 // Host        : colin-pc-gentoo running 64-bit Gentoo Linux
 // Command     : write_verilog -force -mode funcsim
 //               /home/colin/projects/pkgpu/vivado_proj/vivado_proj.gen/sources_1/bd/block_design/ip/block_design_top_m_0_0/block_design_top_m_0_0_sim_netlist.v

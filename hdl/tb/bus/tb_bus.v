@@ -1,4 +1,5 @@
 `include "defs.v"
+`include "bus/defs.v"
 
 module tb_bus();
 
@@ -14,42 +15,45 @@ module tb_bus();
         #10;
     end
 
-    reg  [`BUS_PORT] portai;
-    reg  [`BUS_PORT] portbi;
-    wire [`BUS_PORT] portci;
-    wire [`BUS_PORT] portdi;
-    wire [`BUS_PORT] portao;
-    wire [`BUS_PORT] portbo;
-    wire [`BUS_PORT] portco;
-    wire [`BUS_PORT] portdo;
+    wire [`BUS_MIPORT] mportai;
+    reg  [`BUS_MOPORT] mportao;
+    wire [`BUS_MIPORT] mportbi;
+    reg  [`BUS_MOPORT] mportbo;
+    wire [`BUS_SIPORT] sportai;
+    wire [`BUS_SOPORT] sportao;
+    wire [`BUS_SIPORT] sportbi;
+    wire [`BUS_SOPORT] sportbo;
 
-    busint_m #(4) interconnect(
+    busarb_m #(2, 2, 1) arbiter(
         .clk_i(clk),
         .nrst_i(nrst),
 
-        .ports_i({ portai, portbi, portci, portdi }),
-        .ports_o({ portao, portbo, portco, portdo })
+        .mports_i({ mportao, mportbo }),
+        .mports_o({ mportai, mportbi }),
+
+        .sports_i({ sportao, sportbo }),
+        .sports_o({ sportai, sportbi })
     );
 
-    ram_m #(0, 32) ram(
+    ram_m #(0, 32) ram1(
         .clk_i(clk),
         .nrst_i(nrst),
 
-        .port_i(portco),
-        .port_o(portci)
+        .sport_i(sportai),
+        .sport_o(sportao)
     );
 
-    dma_m #(32) dma(
+    ram_m #(32, 32) ram2(
         .clk_i(clk),
         .nrst_i(nrst),
 
-        .port_i(portdo),
-        .port_o(portdi)
+        .sport_i(sportbi),
+        .sport_o(sportbo)
     );
 
     initial begin
-        portai = 0;
-        portbi = 0;
+        mportao = 0;
+        mportbo = 0;
 
         nrst = 0;
         #30;
@@ -65,24 +69,40 @@ module tb_bus();
 
         #100;
 
+        PORTA_READ(32 + 4, read_data);
         PORTA_READ(4, read_data);
+        PORTA_READ(32 + 5, read_data);
         PORTA_READ(5, read_data);
-        PORTA_READ(6, read_data);
+    end
+
+    initial begin : MAIN_2
+        reg [31:0] read_data;
+
+        #200;
+
+        PORTB_READ(7, read_data);
+        PORTB_READ(32 + 7, read_data);
+        PORTB_READ(8, read_data);
+        PORTB_READ(32 + 8, read_data);
     end
 
     task PORTA_READ;
         input  [31:0] addr;
         output [31:0] data;
     begin
-        portai[`BUS_ADDR] = addr;
-        portai[`BUS_RW]   = 0;
-        portai[`BUS_SIZE] = 0;
-        portai[`BUS_REQ]  = 1;
+        mportao[`BUS_MO_ADDR] = addr;
+        mportao[`BUS_MO_RW]   = 0;
+        mportao[`BUS_MO_SIZE] = 0;
+        mportao[`BUS_MO_REQ]  = 1;
 
-        wait(portao[`BUS_ACK]);
-        wait(!portao[`BUS_ACK]);
-        $display("A READ %0d: %0d", addr, portao[`BUS_DATA]);
-        portai[`BUS_REQ] = 0;
+        wait(mportai[`BUS_MI_ACK]);
+        wait(!mportai[`BUS_MI_ACK]);
+        $display("A READ %0d: %0d", addr, mportai[`BUS_MI_DATA]);
+        mportao[`BUS_MO_REQ] = 0;
+
+        wait(!clk);
+        wait(clk);
+        wait(!clk);
     end
     endtask
 
@@ -90,15 +110,19 @@ module tb_bus();
         input  [31:0] addr;
         output [31:0] data;
     begin
-        portbi[`BUS_ADDR] = addr;
-        portbi[`BUS_RW]   = 0;
-        portbi[`BUS_SIZE] = 0;
-        portbi[`BUS_REQ]  = 1;
+        mportbo[`BUS_MO_ADDR] = addr;
+        mportbo[`BUS_MO_RW]   = 0;
+        mportbo[`BUS_MO_SIZE] = 0;
+        mportbo[`BUS_MO_REQ]  = 1;
 
-        wait(portbo[`BUS_ACK]);
-        wait(!portbo[`BUS_ACK]);
-        $display("B READ %0d: %0d", addr, portbo[`BUS_DATA]);
-        portbi[`BUS_REQ] = 0;
+        wait(mportbi[`BUS_MI_ACK]);
+        wait(!mportbi[`BUS_MI_ACK]);
+        $display("B READ %0d: %0d", addr, mportbi[`BUS_MI_DATA]);
+        mportbo[`BUS_MO_REQ] = 0;
+
+        wait(!clk);
+        wait(clk);
+        wait(!clk);
     end
     endtask
 
