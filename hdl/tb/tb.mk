@@ -36,9 +36,11 @@ $(BUILD_DIR)/logger.v:
 	echo '$$dumpvars(0, $(TOP_LEVEL));' >> $@
 	echo 'end endmodule' >> $@
 
-$(BUILD_DIR)/vvp: $(BUILD_DIR)/logger.v $(TB_SRC) $(HDL_FILES_FULL)
+$(BUILD_DIR)/vvp: $(BUILD_DIR)/logger.v $(TB_SRCS) $(HDL_FILES_FULL)
 	mkdir -p $(@D)
-	iverilog $(IVFLAGS) -o $@ $(BUILD_DIR)/logger.v $(TB_SRC) $(HDL_FILES_FULL)
+	iverilog $(IVFLAGS) -o $@ $(BUILD_DIR)/logger.v $(TB_SRCS) $(HDL_FILES_FULL)
 
-$(BUILD_DIR)/wave.vcd: $(BUILD_DIR)/vvp
+$(BUILD_DIR)/wave.vcd: $(BUILD_DIR)/vvp .FORCE
 	vvp $(BUILD_DIR)/vvp
+
+.FORCE:

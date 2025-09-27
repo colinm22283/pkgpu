@@ -24,7 +24,7 @@ module tb_bus();
     wire [`BUS_SIPORT] sportbi;
     wire [`BUS_SOPORT] sportbo;
 
-    busarb_m #(2, 2, 1) arbiter(
+    busarb_m #(2, 2, 2) arbiter(
         .clk_i(clk),
         .nrst_i(nrst),
 
@@ -91,7 +91,7 @@ module tb_bus();
         output [31:0] data;
     begin
         mportao[`BUS_MO_ADDR] = addr;
-        mportao[`BUS_MO_RW]   = 0;
+        mportao[`BUS_MO_RW]   = 3;
         mportao[`BUS_MO_SIZE] = 0;
         mportao[`BUS_MO_REQ]  = 1;
 
@@ -111,7 +111,7 @@ module tb_bus();
         output [31:0] data;
     begin
         mportbo[`BUS_MO_ADDR] = addr;
-        mportbo[`BUS_MO_RW]   = 0;
+        mportbo[`BUS_MO_RW]   = 3;
         mportbo[`BUS_MO_SIZE] = 0;
         mportbo[`BUS_MO_REQ]  = 1;
 

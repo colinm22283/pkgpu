@@ -22,33 +22,31 @@ module tb_spi_mem();
 
     wire [`BUS_SIPORT] sportai;
     wire [`BUS_SOPORT] sportao;
-    wire [`BUS_SIPORT] sportbi;
-    wire [`BUS_SOPORT] sportbo;
 
-    busarb_m #(2, 2, 1) arbiter(
+    busarb_m #(2, 1, 1) arbiter(
         .clk_i(clk),
         .nrst_i(nrst),
 
         .mports_i({ mportao, mportbo }),
         .mports_o({ mportai, mportbi }),
 
-        .sports_i({ sportao, sportbo }),
-        .sports_o({ sportai, sportbi })
+        .sports_i({ sportao }),
+        .sports_o({ sportai })
     );
 
-    wire       spi_clk;
-    wire [1:0] spi_cs;
-    wire [1:0] spi_mosi;
-    wire [1:0] spi_miso = 2'b01;
-    wire [1:0] spi_dqsmi = 2'b01;
-    wire [1:0] spi_dqsmo;
+    wire spi_clk;
+    wire spi_cs;
+    wire [3:0] spi_mosi;
+    wire [3:0] spi_miso;
+    wire spi_dqsmi;
+    wire spi_dqsmo;
 
-    spi_mem_m #(2, 16) spi_mem(
+    spi_mem_m #(0, 10000000) spi_mem(
         .clk_i(clk),
         .nrst_i(nrst),
 
-        .sports_i({ sportai, sportbi }),
-        .sports_o({ sportao, sportbo }),
+        .sport_i({ sportai }),
+        .sport_o({ sportao }),
 
         .spi_clk_o(spi_clk),
         .spi_cs_o(spi_cs),
@@ -56,6 +54,15 @@ module tb_spi_mem();
         .spi_miso_i(spi_miso),
         .spi_dqsm_i(spi_dqsmi),
         .spi_dqsm_o(spi_dqsmo)
+    );
+
+    spi_chip_m spi_chip(
+        .clk_i(spi_clk),
+        .cs_i(spi_cs),
+        .mosi_i(spi_mosi),
+        .miso_o(spi_miso),
+        .dqsm_o(spi_dqsmi),
+        .dqsm_i(spi_dqsmo)
     );
 
     initial begin
@@ -67,19 +74,31 @@ module tb_spi_mem();
         nrst = 1;
         #30;
 
-        #1000;
-        $finish;
+        #50000;
+        // $finish;
     end
 
     initial begin : MAIN_1
+        integer i;
+
         reg [31:0] read_data;
 
         #100;
 
-        PORTA_READ(32 + 4, read_data);
-        PORTA_READ(4, read_data);
-        PORTA_READ(32 + 5, read_data);
-        PORTA_READ(5, read_data);
+        for (i = 0; i < 1021; i = i + 1) begin : LOOP
+            reg [31:0] data;
+            data = {$random};
+
+            PORTA_WRITE(i, data);
+            PORTA_READ(i, read_data);
+
+            if (data != data) begin
+                $display("Read error at address 0x%h", i);
+                $finish;
+            end
+        end
+
+        $finish;
     end
 
     initial begin : MAIN_2
@@ -99,12 +118,32 @@ module tb_spi_mem();
     begin
         mportao[`BUS_MO_ADDR] = addr;
         mportao[`BUS_MO_RW]   = 0;
-        mportao[`BUS_MO_SIZE] = 0;
+        mportao[`BUS_MO_SIZE] = `BUS_SIZE_WORD;
         mportao[`BUS_MO_REQ]  = 1;
 
         wait(mportai[`BUS_MI_ACK]);
         wait(!mportai[`BUS_MI_ACK]);
-        $display("A READ %0d: %0d", addr, mportai[`BUS_MI_DATA]);
+        $display("A READ 0x%0h: 0x%0h", addr, mportai[`BUS_MI_DATA]);
+        mportao[`BUS_MO_REQ] = 0;
+
+        wait(!clk);
+        wait(clk);
+        wait(!clk);
+    end
+    endtask
+
+    task PORTA_WRITE;
+        input  [31:0] addr;
+        input  [31:0] data;
+    begin
+        mportao[`BUS_MO_ADDR] = addr;
+        mportao[`BUS_MO_DATA] = data;
+        mportao[`BUS_MO_RW]   = 1;
+        mportao[`BUS_MO_SIZE] = `BUS_SIZE_WORD;
+        mportao[`BUS_MO_REQ]  = 1;
+
+        wait(mportai[`BUS_MI_ACK]);
+        wait(!mportai[`BUS_MI_ACK]);
         mportao[`BUS_MO_REQ] = 0;
 
         wait(!clk);
@@ -119,12 +158,12 @@ module tb_spi_mem();
     begin
         mportbo[`BUS_MO_ADDR] = addr;
         mportbo[`BUS_MO_RW]   = 0;
-        mportbo[`BUS_MO_SIZE] = 0;
+        mportbo[`BUS_MO_SIZE] = `BUS_SIZE_WORD;
         mportbo[`BUS_MO_REQ]  = 1;
 
         wait(mportbi[`BUS_MI_ACK]);
         wait(!mportbi[`BUS_MI_ACK]);
-        $display("B READ %0d: %0d", addr, mportbi[`BUS_MI_DATA]);
+        $display("B READ 0x%0h: 0x%0h", addr, mportbi[`BUS_MI_DATA]);
         mportbo[`BUS_MO_REQ] = 0;
 
         wait(!clk);
