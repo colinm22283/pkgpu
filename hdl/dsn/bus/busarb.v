@@ -1,5 +1,3 @@
-`include "defs.v"
-
 module busarb_m #(
     parameter MASTER_COUNT = 1,
     parameter SLAVE_COUNT  = 1,
@@ -18,6 +16,7 @@ module busarb_m #(
     localparam STATE_READY = 2'b00;
     localparam STATE_REQ   = 2'b01;
     localparam STATE_ACK   = 2'b10;
+    localparam STATE_DONE  = 2'b11;
 
     reg [1:0] state [CROSSBARS - 1:0];
 
@@ -84,12 +83,18 @@ module busarb_m #(
 
                     STATE_ACK: begin
                         if (!sports_i[`BUS_SOPORT_SIZE * slave_sel[cb] + `BUS_SO_ACK]) begin
-                            if (!mports_i[`BUS_MOPORT_SIZE * master_sel[cb] + `BUS_MO_REQ]) begin
-                                slave_handled[slave_sel[cb]] = 0;
-                                master_handled[master_sel[cb]] = 0;
+                            state[cb] <= STATE_DONE;
+                        end
+                    end
 
-                                state[cb] = STATE_READY;
-                            end
+                    STATE_DONE: begin
+                        $display("TEST: %d, %d", slave_sel[cb], master_sel[cb]);
+
+                        if (!mports_i[`BUS_MOPORT_SIZE * master_sel[cb] + `BUS_MO_REQ]) begin
+                            slave_handled[slave_sel[cb]] = 0;
+                            master_handled[master_sel[cb]] = 0;
+
+                            state[cb] = STATE_READY;
                         end
                     end
                 endcase
@@ -125,7 +130,7 @@ module busarb_m #(
                     end
                 end
 
-                STATE_ACK: begin
+                STATE_ACK, STATE_DONE: begin
                     sports_o[`BUS_SIPORT_SIZE * slave_sel[cb] +: `BUS_SIPORT_SIZE]
                         <= mports_i[`BUS_MOPORT_SIZE * master_sel[cb] +: `BUS_MOPORT_SIZE];
 

@@ -1,5 +1,6 @@
 TBS+=bus
 TBS+=spi_mem
+TBS+=rasterizer
 
 .PHONY: all
 all: $(foreach t, $(TBS), run-$t)

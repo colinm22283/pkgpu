@@ -1,5 +1,0 @@
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="colin" Host="colin-pc-gentoo" Pid="2117773" HostCore="16" HostMemory="32561548">
-    </Process>
-</ProcessHandle>

@@ -1,4 +1,4 @@
-`include "defs.v"
+// `include "bus/defs.v"
 
 module busslave_m #(
     parameter ADDRESS = 0,
